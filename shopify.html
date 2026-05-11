@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shopify Builds — Bricks Kuwait</title>
+<meta name="description" content="Shopify stores that ship in 14 days and optimize from day 15. Builds, migrations, and conversion work — from Kuwait." />
+<meta property="og:title" content="Shopify Builds — Bricks Kuwait" />
+<meta property="og:description" content="Funnel-first Shopify. Live in 14 days. Conversion lifts that show up in the bank, not the deck." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Taro:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bricks-logo.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f3f6fc;
+    --ink: #090b19;
+    --ink-soft: #626d86;
+    --rule: #090b19;
+    --accent: #ff5330;
+    --accent-deep: #c63a17;
+    --muted: #889ea8;
+    --line: rgba(9, 11, 25, 0.10);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Taro', serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === CURSOR === */
+  @media (pointer: fine) {
+    body { cursor: none; }
+    a, button, input, .magnetic, .route-card, .case-card, .pkg-card, .faq-item, [data-cursor="grow"] { cursor: none; }
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference; will-change: transform;
+    }
+    .cursor-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1.5px solid #fff; border-radius: 50%;
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
+    }
+    .cursor-ring.grow { width: 72px; height: 72px; background: rgba(255,255,255,0.06); border-color: var(--accent); }
+  }
+  .scroll-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; background: var(--accent);
+    z-index: 9998; width: 0;
+    transition: width 0.05s linear; pointer-events: none;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s var(--ease-out);
+  }
+  nav.scrolled { padding: 10px 40px; }
+  .nav-brand { display: flex; align-items: center; gap: 14px; line-height: 0; }
+  .logo-img { height: 28px; width: auto; display: block; }
+  .nav-crumb {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    padding-left: 14px; border-left: 1px solid var(--line);
+    line-height: 1;
+  }
+  .nav-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    display: flex; gap: 24px; align-items: center;
+  }
+  .nav-meta a {
+    color: var(--ink); text-decoration: none;
+    padding: 8px 16px; border: 1px solid var(--ink);
+    transition: all 0.2s;
+  }
+  .nav-meta a:hover { background: var(--ink); color: var(--bg); }
+  .nav-meta .back-link { border: none; padding: 0; color: var(--ink-soft); }
+  .nav-meta .back-link:hover { background: transparent; color: var(--accent); }
+
+  /* === HERO === */
+  .hero {
+    padding: 140px 40px 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.1s forwards;
+  }
+  .hero-meta span:not(:last-child)::after { content: '/'; margin-left: 16px; color: var(--muted); }
+  h1 {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6.6vw, 104px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.2s forwards;
+  }
+  h1 em { font-style: italic; font-weight: 400; color: var(--accent); position: relative; }
+  h1 em::after {
+    content: ''; position: absolute;
+    left: 0; bottom: 0.08em; width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    animation: underline 0.8s var(--ease-out) 1.2s forwards;
+    opacity: 0.45;
+  }
+  @keyframes underline { to { transform: scaleX(1); } }
+  .hero-sub {
+    font-size: 19px; line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.4s forwards;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.6s forwards;
+  }
+  .hero-badges {
+    margin-top: 36px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.8s forwards;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .hero-badge::before {
+    content: ''; width: 24px; height: 24px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: inline-block;
+    background-image: linear-gradient(135deg, #5e8e3e 0%, #5e8e3e 100%);
+    position: relative;
+  }
+  .hero-badge.b1::before { background: linear-gradient(135deg, #5e8e3e, #95bf47); }
+  .hero-badge.b2::before { background: linear-gradient(135deg, var(--accent), #c63a17); }
+  .hero-badge.b3::before { background: linear-gradient(135deg, #1a1a1a, #444); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .cta-primary, .cta-secondary {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    padding: 18px 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), background 0.25s, color 0.25s, border-color 0.25s;
+    gap: 20px;
+    will-change: transform;
+  }
+  .cta-primary { background: var(--ink); color: var(--bg); font-weight: 600; }
+  .cta-primary:hover { background: var(--accent); border-color: var(--accent); box-shadow: 6px 6px 0 var(--ink); }
+  .cta-secondary { background: transparent; color: var(--ink); }
+  .cta-secondary:hover { background: var(--ink); color: var(--bg); box-shadow: 6px 6px 0 var(--accent); }
+  .cta-arrow { font-size: 16px; transition: transform 0.3s; }
+  .cta-primary:hover .cta-arrow, .cta-secondary:hover .cta-arrow { transform: translateX(6px); }
+
+  /* === STOREFRONT MOCK === */
+  .hero-visual {
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.5s forwards;
+  }
+  .storefront {
+    background: white;
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(9, 11, 25, 0.18);
+    font-family: 'Inter', sans-serif;
+    color: #111;
+  }
+  .sm-browser {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 18px;
+    background: #f3f6fc;
+    border-bottom: 1px solid var(--line);
+  }
+  .sm-dots { display: flex; gap: 6px; }
+  .sm-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .sm-dots span:nth-child(1) { background: #ff5f57; }
+  .sm-dots span:nth-child(2) { background: #ffbd2e; }
+  .sm-dots span:nth-child(3) { background: #28ca42; }
+  .sm-url {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 6px;
+    overflow: hidden; white-space: nowrap;
+  }
+  .sm-url::before { content: '🔒'; font-size: 9px; opacity: 0.5; }
+
+  .sm-storefront-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #ebebeb;
+    background: white;
+  }
+  .sm-brand-name {
+    font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; font-size: 12px;
+    color: #111;
+  }
+  .sm-nav-links {
+    display: flex; gap: 18px;
+    font-size: 11px;
+    color: #555;
+  }
+  .sm-nav-cart {
+    font-size: 11px;
+    color: #111;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .sm-nav-cart .cart-count {
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .sm-nav-cart.bump .cart-count { background: var(--accent); transform: scale(1.18); }
+
+  .sm-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sm-product-img {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #e8d4b0 0%, #c4a675 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .sm-product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 55%);
+  }
+  .sm-product-img::before {
+    content: '';
+    position: absolute;
+    bottom: 18px; right: 18px;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+  }
+  .sm-product-info {
+    padding: 26px 24px;
+    display: flex; flex-direction: column;
+    gap: 12px;
+    background: white;
+  }
+  .sm-product-tag {
+    font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: #999;
+  }
+  .sm-product-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .sm-product-price {
+    font-size: 16px; font-weight: 500;
+    color: #111;
+  }
+  .sm-product-price s { color: #aaa; font-weight: 400; margin-right: 8px; }
+  .sm-product-rating {
+    font-size: 11px;
+    color: #ff9a3c;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sm-product-rating .rating-num { color: #888; }
+  .sm-variants {
+    display: flex; gap: 7px; margin-top: 4px;
+  }
+  .sm-variant {
+    width: 26px; height: 26px;
+    border: 1px solid #ddd; border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sm-variant.v1 { background: #c4a675; }
+  .sm-variant.v2 { background: #1a1a1a; }
+  .sm-variant.v3 { background: #e8d4d0; }
+  .sm-variant.selected {
+    border-color: #1a1a1a; border-width: 2px;
+    transform: scale(1.08);
+  }
+  .sm-add-cart {
+    background: #111; color: white;
+    padding: 12px 20px;
+    border: none;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .sm-add-cart:hover { background: var(--accent); }
+  .sm-add-cart.pulse { animation: addCart 0.5s; }
+  @keyframes addCart {
+    0% { transform: scale(1); background: #111; }
+    40% { transform: scale(0.96); background: var(--accent); }
+    100% { transform: scale(1); background: #111; }
+  }
+
+  .sm-related {
+    padding: 22px 20px 24px;
+    border-top: 1px solid #ebebeb;
+    background: white;
+  }
+  .sm-related-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #888; margin-bottom: 12px;
+  }
+  .sm-related-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .sm-tile {
+    display: flex; flex-direction: column; gap: 6px;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .sm-tile:hover { transform: translateY(-2px); }
+  .sm-tile-img {
+    aspect-ratio: 1; border-radius: 4px;
+  }
+  .sm-tile-img.c1 { background: linear-gradient(135deg, #d4b896 0%, #a8845f 100%); }
+  .sm-tile-img.c2 { background: linear-gradient(135deg, #c9d4dc 0%, #8ba0b3 100%); }
+  .sm-tile-img.c3 { background: linear-gradient(135deg, #e8c8c0 0%, #c89888 100%); }
+  .sm-tile-name { font-size: 11px; color: #111; font-weight: 500; }
+  .sm-tile-price { font-size: 11px; color: #888; }
+
+  /* Floating metric pills */
+  .metric-pill {
+    position: absolute;
+    background: var(--ink);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(9,11,25,0.25);
+    z-index: 5;
+    display: flex; flex-direction: column; gap: 4px;
+    min-width: 160px;
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .metric-pill.show { opacity: 1; transform: translateY(0) scale(1); }
+  .metric-pill.cr { bottom: -22px; right: -22px; }
+  .metric-pill.speed { top: -22px; left: -22px; }
+  .metric-pill-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.55);
+  }
+  .metric-pill-value {
+    font-family: 'Taro', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .metric-pill-detail {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  /* === MARQUEE === */
+  .marquee {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin-top: 40px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .marquee-track {
+    display: flex; animation: scroll 38s linear infinite;
+    white-space: nowrap; padding: 22px 0;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track span {
+    font-family: 'Taro', serif; font-style: italic;
+    font-size: 30px; margin: 0 36px; font-weight: 300;
+  }
+  .marquee-track span:nth-child(odd) { color: var(--accent); }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* === SHARED LABELS === */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+  .section-heading {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1; letter-spacing: -0.03em;
+    margin-bottom: 70px;
+    max-width: 920px;
+  }
+  .section-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* === ROUTES === */
+  .routes {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 130px 40px;
+  }
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .route-card {
+    border: 1.5px solid var(--ink);
+    padding: 40px 32px 32px;
+    display: flex; flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    min-height: 480px;
+  }
+  .route-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
+  .route-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--ink);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-out);
+    z-index: 0; pointer-events: none;
+  }
+  .route-card:hover::before { transform: translateY(0); }
+  .route-card:hover * { color: white; }
+  .route-card:hover .route-num,
+  .route-card:hover .route-cta { color: var(--accent); }
+  .route-card:hover .route-bullets li::before { color: var(--accent); }
+  .route-card:hover .route-bullets li { border-color: rgba(255,255,255,0.15); }
+  .route-card > * { position: relative; z-index: 1; transition: color 0.3s; }
+
+  .route-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .route-icon {
+    font-family: 'Taro', serif;
+    font-style: italic; font-weight: 300;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 22px;
+    letter-spacing: -0.04em;
+    opacity: 0.18;
+  }
+  .route-card:hover .route-icon { opacity: 0.35; color: var(--accent); }
+  .route-title {
+    font-family: 'Taro', serif;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .route-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  .route-bullets {
+    list-style: none;
+    margin-top: auto;
+    margin-bottom: 22px;
+  }
+  .route-bullets li {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.3s;
+  }
+  .route-bullets li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .route-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .route-cta::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .route-card:hover .route-cta::after { transform: translateX(6px); }
+  .route-badge {
+    position: absolute;
+    top: -1px; right: 22px;
+    background: var(--accent);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    z-index: 3;
+  }
+
+  /* === STATS === */
+  .stats {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 130px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.18;
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-60px, 60px); } }
+  .stats-inner { max-width: 1440px; margin: 0 auto; position: relative; }
+  .stats .section-heading { color: var(--bg); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-left: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-cell {
+    padding: 40px 28px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+  .stat-cell:hover { background: rgba(255,255,255,0.04); }
+  .stat-num {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 14px;
+    color: var(--bg);
+  }
+  .stat-num sup { font-size: 26px; color: var(--accent); margin-left: 4px; vertical-align: top; }
+  .stat-num .acc { color: var(--accent); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.55;
+  }
+
+  /* === LOGO STRIP === */
+  .logos {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .logos-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+  }
+  .logos-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .logo-cell {
+    font-family: 'Taro', serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    opacity: 0.55;
+    transition: opacity 0.3s, transform 0.3s;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .logo-cell:hover { opacity: 1; transform: scale(1.05); color: var(--accent); }
+
+  /* === CASE STUDIES === */
+  .cases {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 130px 40px;
+  }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .case-card {
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .case-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
+  .case-img {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card.c1 .case-img { background: linear-gradient(135deg, #d4b896 0%, #6b4a2e 100%); }
+  .case-card.c2 .case-img { background: linear-gradient(135deg, #1a1a1a 0%, #555 100%); }
+  .case-card.c3 .case-img { background: linear-gradient(135deg, #e8c8c0 0%, #8b5a4e 100%); }
+  .case-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 25% 35%, rgba(255,255,255,0.2) 0%, transparent 50%);
+  }
+  .case-img-tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    z-index: 2;
+  }
+  .case-body {
+    padding: 26px 24px 24px;
+    display: flex; flex-direction: column;
+    flex: 1;
+  }
+  .case-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .case-headline {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .case-headline em { color: var(--accent); font-style: italic; font-weight: 500; }
+  .case-results {
+    list-style: none;
+    margin-top: auto;
+    margin-bottom: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .case-results li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .case-results .lbl { color: var(--ink-soft); }
+  .case-results .val { color: var(--accent); font-weight: 700; }
+  .case-read {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .case-card:hover .case-read { color: var(--accent); }
+
+  /* === PROCESS === */
+  .process {
+    background: var(--bg-soft);
+    padding: 130px 40px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .process-inner { max-width: 1440px; margin: 0 auto; }
+  .process-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    margin-bottom: 70px;
+    align-items: end;
+  }
+  .process-proto {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 26px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .process-proto-label {
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .process-proto-text {
+    font-family: 'Taro', serif;
+    font-size: 18px;
+    line-height: 1.4;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--bg);
+    font-weight: 400;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border-left: 1px solid var(--ink);
+    border-top: 1px solid var(--ink);
+  }
+  .process-step {
+    padding: 28px 22px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: var(--bg);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .process-step:hover { background: var(--ink); color: var(--bg); }
+  .process-step:hover .step-num { color: var(--accent); }
+  .process-step:hover .step-time { color: var(--accent); }
+  .step-num {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .step-title {
+    font-family: 'Taro', serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    transition: color 0.3s;
+  }
+  .process-step:hover .step-desc { color: rgba(255,255,255,0.8); }
+  .step-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-top: 12px;
+    display: block;
+  }
+
+  /* === TECH STACK === */
+  .stack {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 130px 40px;
+  }
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stack-cell {
+    border: 1px solid var(--line);
+    padding: 22px 20px;
+    background: var(--bg);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .stack-cell:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(9,11,25,0.08);
+  }
+  .stack-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .stack-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stack-items li {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .stack-items li span {
+    color: var(--muted);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* === PACKAGES === */
+  .pkg {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 130px 40px;
+  }
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .pkg-card {
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    padding: 36px 28px;
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  }
+  .pkg-card:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
+  .pkg-card.featured { background: var(--ink); color: var(--bg); }
+  .pkg-card.featured:hover { box-shadow: 8px 8px 0 var(--accent); }
+  .pkg-card.featured .pkg-name { color: var(--bg); }
+  .pkg-card.featured .pkg-amount strong { color: var(--accent); }
+  .pkg-card.featured .pkg-feature { border-color: rgba(255,255,255,0.13); color: rgba(255,255,255,0.85); }
+  .pkg-card.featured .pkg-cta { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+  .pkg-card.featured .pkg-cta:hover { background: var(--bg); color: var(--ink); }
+
+  .pkg-name {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .pkg-target {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .pkg-amount {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .pkg-amount sup {
+    font-size: 14px;
+    color: var(--accent);
+    vertical-align: top;
+    margin-right: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .pkg-amount strong { color: var(--ink); font-weight: 300; }
+  .pkg-currency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .pkg-card.featured .pkg-currency { color: rgba(255,255,255,0.6); }
+  .pkg-features { list-style: none; margin-bottom: 26px; flex: 1; }
+  .pkg-feature {
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex; gap: 10px;
+  }
+  .pkg-feature::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pkg-cta {
+    display: block; text-align: center;
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .pkg-cta:hover { background: var(--ink); color: var(--bg); }
+  .pkg-tag {
+    position: absolute;
+    top: -1px; right: 22px;
+    background: var(--accent);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 6px 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* === TESTIMONIAL === */
+  .testimonial {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 130px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  .testimonial-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+  }
+  .quote-mark {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-size: 120px;
+    line-height: 0.5;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+  .quote-text {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(24px, 3.4vw, 42px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.6);
+  }
+  .quote-attr .name { color: var(--accent); font-weight: 700; margin-right: 10px; }
+
+  /* === FAQ === */
+  .faq {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 130px 40px;
+  }
+  .faq-item {
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+    cursor: pointer;
+  }
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+  .faq-q {
+    font-family: 'Taro', serif;
+    font-size: 24px;
+    font-weight: 400;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px;
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+  .faq-item:hover .faq-q { color: var(--accent); }
+  .faq-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: var(--accent);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 820px;
+  }
+  .faq-item.open .faq-a { max-height: 320px; padding-top: 14px; }
+
+  /* === FINAL CTA === */
+  .final-cta {
+    padding: 160px 40px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .final-cta h2 {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(44px, 8vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 48px;
+  }
+  .final-cta h2 em { color: var(--accent); font-style: italic; font-weight: 400; }
+  .final-ctas {
+    display: flex; gap: 14px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .final-ctas .cta-primary, .final-ctas .cta-secondary { min-width: 340px; }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1.5px solid var(--ink);
+    padding: 52px 40px 30px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+  .footer-logo { height: 36px; width: auto; margin-bottom: 16px; display: block; }
+  .footer-col-title { color: var(--ink); font-weight: 600; margin-bottom: 16px; }
+  .footer-col-title-row { margin-bottom: 10px; }
+
+  /* === MOBILE === */
+  @media (max-width: 1100px) {
+    .routes-grid, .case-grid, .pkg-grid { grid-template-columns: 1fr 1fr; }
+    .stack-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(3, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .logos-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero { grid-template-columns: 1fr; gap: 50px; }
+    .process-head { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    nav.scrolled { padding: 10px 20px; }
+    .nav-meta { gap: 12px; }
+    .nav-meta .back-link { display: none; }
+    .logo-img { height: 22px; }
+    .nav-crumb { font-size: 10px; padding-left: 10px; }
+    .hero { padding: 110px 20px 50px; }
+    .hero-ctas .cta-primary, .hero-ctas .cta-secondary { min-width: 100%; }
+    .marquee-track span { font-size: 22px; margin: 0 22px; }
+    .routes, .cases, .stack, .pkg, .final-cta, .faq { padding-left: 20px; padding-right: 20px; padding-top: 70px; padding-bottom: 70px; }
+    .routes-grid, .case-grid, .pkg-grid, .stack-grid, .process-grid, .stats-grid, .logos-grid { grid-template-columns: 1fr; }
+    .route-card { min-height: 380px; padding: 32px 24px; }
+    .route-icon { font-size: 56px; }
+    .route-title { font-size: 32px; }
+    .stats, .testimonial, .process { padding: 70px 20px; }
+    .pkg-card { padding: 28px 22px; }
+    .final-cta { padding: 90px 20px; }
+    .final-ctas .cta-primary, .final-ctas .cta-secondary { min-width: 100%; }
+    footer { grid-template-columns: 1fr; gap: 30px; padding: 36px 20px 22px; }
+    .metric-pill.cr { right: -12px; bottom: -16px; }
+    .metric-pill.speed { left: -12px; top: -16px; }
+    .metric-pill-value { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .marquee-track { animation: none; }
+    body { cursor: auto !important; }
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<nav>
+  <a href="index.html" class="nav-brand" data-cursor="grow">
+    <img src="bricks-logo.png" alt="Bricks" class="logo-img">
+    <span class="nav-crumb">/ SHOPIFY</span>
+  </a>
+  <div class="nav-meta">
+    <a href="index.html" class="back-link">← All services</a>
+    <a href="#packages">See packages →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="hero-meta">
+      <span>SHOPIFY BUILDS</span>
+      <span>KUWAIT</span>
+      <span>FILE 002</span>
+    </div>
+    <h1>Stores that <em>ship</em><br>in 14 days.</h1>
+    <p class="hero-sub">
+      Funnel-first Shopify — built, migrated, or rebuilt. We design around the conversion, not the moodboard. <strong>Live in 14 days. Optimizing from day 15.</strong>
+    </p>
+    <div class="hero-ctas">
+      <a href="#routes" class="cta-primary magnetic" data-cursor="grow">
+        <span>Pick your route</span>
+        <span class="cta-arrow">↓</span>
+      </a>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20a%20Shopify%20build%20quote" class="cta-secondary magnetic" data-cursor="grow">
+        <span>WhatsApp a quote</span>
+        <span class="cta-arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge b1">Built on Shopify</span>
+      <span class="hero-badge b2">Conversion-first</span>
+      <span class="hero-badge b3">Live in 14 days</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="storefront">
+      <div class="sm-browser">
+        <div class="sm-dots"><span></span><span></span><span></span></div>
+        <div class="sm-url">hawallithreads.myshopify.com/products/hawalli-hoodie</div>
+      </div>
+      <div class="sm-storefront-header">
+        <span class="sm-brand-name">Hawalli Threads</span>
+        <span class="sm-nav-links">
+          <span>Shop</span><span>Story</span>
+          <span class="sm-nav-cart" id="smCart">Cart <span class="cart-count" id="smCartCount">0</span></span>
+        </span>
+      </div>
+      <div class="sm-product">
+        <div class="sm-product-img"></div>
+        <div class="sm-product-info">
+          <div class="sm-product-tag">Hoodies · Drop 04</div>
+          <div class="sm-product-name">Hawalli Hoodie<br>· Sand</div>
+          <div class="sm-product-price"><s>34.000 KWD</s>28.000 KWD</div>
+          <div class="sm-product-rating">★★★★★ <span class="rating-num">412 reviews</span></div>
+          <div class="sm-variants">
+            <span class="sm-variant v1 selected"></span>
+            <span class="sm-variant v2"></span>
+            <span class="sm-variant v3"></span>
+          </div>
+          <button class="sm-add-cart" id="smAddCart" data-cursor="grow">Add to cart</button>
+        </div>
+      </div>
+      <div class="sm-related">
+        <div class="sm-related-title">You might also like</div>
+        <div class="sm-related-grid">
+          <div class="sm-tile">
+            <div class="sm-tile-img c1"></div>
+            <div class="sm-tile-name">Mishref Crew · Ash</div>
+            <div class="sm-tile-price">24.000 KWD</div>
+          </div>
+          <div class="sm-tile">
+            <div class="sm-tile-img c2"></div>
+            <div class="sm-tile-name">Salmiya Cargo · Slate</div>
+            <div class="sm-tile-price">32.000 KWD</div>
+          </div>
+          <div class="sm-tile">
+            <div class="sm-tile-img c3"></div>
+            <div class="sm-tile-name">Bayan Tee · Clay</div>
+            <div class="sm-tile-price">14.000 KWD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-pill cr" id="metricCR">
+      <span class="metric-pill-label">Conversion rate</span>
+      <span class="metric-pill-value" id="crValue">+0%</span>
+      <span class="metric-pill-detail">2.1% → 3.2% in 90 days</span>
+    </div>
+    <div class="metric-pill speed" id="metricSpeed">
+      <span class="metric-pill-label">Page speed</span>
+      <span class="metric-pill-value" id="speedValue">0s</span>
+      <span class="metric-pill-detail">from 5.2s — 73% faster</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Theme Development</span><span>•</span>
+    <span>Hydrogen / Remix</span><span>•</span>
+    <span>Salla Migration</span><span>•</span>
+    <span>Checkout Extensions</span><span>•</span>
+    <span>Subscriptions</span><span>•</span>
+    <span>B2B / Wholesale</span><span>•</span>
+    <span>Conversion Audits</span><span>•</span>
+    <span>Theme Development</span><span>•</span>
+    <span>Hydrogen / Remix</span><span>•</span>
+    <span>Salla Migration</span><span>•</span>
+    <span>Checkout Extensions</span><span>•</span>
+    <span>Subscriptions</span><span>•</span>
+    <span>B2B / Wholesale</span><span>•</span>
+    <span>Conversion Audits</span><span>•</span>
+  </div>
+</div>
+
+<!-- ROUTES -->
+<section class="routes" id="routes">
+  <div class="section-label reveal">Three routes</div>
+  <h2 class="section-heading reveal">Pick the door. <em>Then ship.</em></h2>
+  <div class="routes-grid">
+    <a href="#packages" class="route-card reveal" data-cursor="grow">
+      <div class="route-num">01 · BUILD</div>
+      <div class="route-icon">N</div>
+      <h3 class="route-title">New Store</h3>
+      <p class="route-desc">A new Shopify store from a blank slate. Funnel-first design, custom theme dev, every app picked for a reason — not because the agency had a referral kickback.</p>
+      <ul class="route-bullets">
+        <li>Custom theme dev</li>
+        <li>Funnel-mapped UX</li>
+        <li>Apps + integrations</li>
+        <li>Live in 4–6 weeks</li>
+      </ul>
+      <div class="route-cta">Start a build</div>
+    </a>
+
+    <a href="#packages" class="route-card featured reveal" data-cursor="grow">
+      <div class="route-badge">Most popular</div>
+      <div class="route-num">02 · MIGRATE</div>
+      <div class="route-icon">↻</div>
+      <h3 class="route-title">Replatform</h3>
+      <p class="route-desc">Move from Salla, WooCommerce, Magento, or BigCommerce. No data lost, no SEO tanked, no checkout downtime. 8-phase migration protocol — battle-tested.</p>
+      <ul class="route-bullets">
+        <li>Salla / WooCommerce / Magento</li>
+        <li>Data + SEO preserved</li>
+        <li>Redirects mapped</li>
+        <li>Live in 3 weeks</li>
+      </ul>
+      <div class="route-cta">Start a migration</div>
+    </a>
+
+    <a href="#packages" class="route-card reveal" data-cursor="grow">
+      <div class="route-num">03 · OPTIMIZE</div>
+      <div class="route-icon">⌁</div>
+      <h3 class="route-title">Existing Store</h3>
+      <p class="route-desc">Your store works — but the numbers don't. CRO audit, page-speed surgery, checkout tuning, structured A/B testing. We move the metric, then prove it.</p>
+      <ul class="route-bullets">
+        <li>CRO audit + plan</li>
+        <li>Page-speed surgery</li>
+        <li>A/B testing program</li>
+        <li>Monthly retainer</li>
+      </ul>
+      <div class="route-cta">Start optimizing</div>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="stats-inner">
+    <div class="section-label reveal">The receipts</div>
+    <h2 class="section-heading reveal">Numbers across the portfolio.</h2>
+    <div class="stats-grid">
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-count="42">0</div>
+        <div class="stat-label">Shopify stores shipped &amp; in production</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-count="28" data-suffix="%"><span class="acc">+</span>0<sup>%</sup></div>
+        <div class="stat-label">Avg. conversion-rate lift, first 90 days</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-count="5.2" data-decimals="1" data-prefix="$">$0<sup>M</sup></div>
+        <div class="stat-label">In merchant revenue under management</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-count="14" data-suffix="d">0<sup>d</sup></div>
+        <div class="stat-label">Median time from kickoff to live store</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos">
+  <div class="logos-title reveal">Trusted by Kuwait's growing e-com operators</div>
+  <div class="logos-grid">
+    <div class="logo-cell">DIWAN</div>
+    <div class="logo-cell">MEHRA</div>
+    <div class="logo-cell">SHADEN</div>
+    <div class="logo-cell">HAWALLI&nbsp;CO</div>
+    <div class="logo-cell">SALMIYA</div>
+    <div class="logo-cell">BAYAN&nbsp;LAB</div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases" id="cases">
+  <div class="section-label reveal">Case studies</div>
+  <h2 class="section-heading reveal">Stores that <em>moved the number.</em></h2>
+  <div class="case-grid">
+    <div class="case-card c1 reveal">
+      <div class="case-img">
+        <span class="case-img-tag">Migrate</span>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">Hawalli Threads · Streetwear</div>
+        <h3 class="case-headline">Replatformed from Salla. <em>+42% CR</em> in 90 days.</h3>
+        <ul class="case-results">
+          <li><span class="lbl">Conversion</span><span class="val">1.8 → 2.6%</span></li>
+          <li><span class="lbl">AOV</span><span class="val">24 → 31 KWD</span></li>
+          <li><span class="lbl">Mobile speed</span><span class="val">5.2s → 1.4s</span></li>
+          <li><span class="lbl">Live in</span><span class="val">21 days</span></li>
+        </ul>
+        <span class="case-read">Read the breakdown →</span>
+      </div>
+    </div>
+
+    <div class="case-card c2 reveal">
+      <div class="case-img">
+        <span class="case-img-tag">Build</span>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">Shaden Beauty · DTC Skincare</div>
+        <h3 class="case-headline">Built from zero. <em>0 → 18K KWD/mo</em> in 6 months.</h3>
+        <ul class="case-results">
+          <li><span class="lbl">Conversion</span><span class="val">3.1%</span></li>
+          <li><span class="lbl">AOV</span><span class="val">42 KWD</span></li>
+          <li><span class="lbl">Subscription rate</span><span class="val">23%</span></li>
+          <li><span class="lbl">Live in</span><span class="val">38 days</span></li>
+        </ul>
+        <span class="case-read">Read the breakdown →</span>
+      </div>
+    </div>
+
+    <div class="case-card c3 reveal">
+      <div class="case-img">
+        <span class="case-img-tag">Optimize</span>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">Bayan Lab · Health &amp; supplements</div>
+        <h3 class="case-headline">Same traffic, <em>+62% revenue.</em> Just CRO.</h3>
+        <ul class="case-results">
+          <li><span class="lbl">Conversion</span><span class="val">2.4 → 3.9%</span></li>
+          <li><span class="lbl">AOV</span><span class="val">38 → 51 KWD</span></li>
+          <li><span class="lbl">Tests / month</span><span class="val">6</span></li>
+          <li><span class="lbl">Engagement</span><span class="val">+38% time-on-page</span></li>
+        </ul>
+        <span class="case-read">Read the breakdown →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="process-head">
+      <div>
+        <div class="section-label reveal">The build protocol</div>
+        <h2 class="section-heading reveal" style="margin-bottom: 0;">Six phases. <em>14 days.</em> Documented every step.</h2>
+      </div>
+      <div class="process-proto reveal">
+        <div class="process-proto-label">Why we publish the phases</div>
+        <div class="process-proto-text">Most agencies hide the work. We map it day-by-day so you always know what's being shipped — and what's not.</div>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Audit</div>
+        <div class="step-desc">Pull existing store, pixels, GA. Map funnel leaks and tech debt.</div>
+        <span class="step-time">Day 1–2</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Strategy</div>
+        <div class="step-desc">Funnel map, sitemap, content plan, app stack, conversion bets.</div>
+        <span class="step-time">Day 2–4</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Design</div>
+        <div class="step-desc">Wireframes to high-fi in Figma. PDP, PLP, cart, checkout, blog.</div>
+        <span class="step-time">Day 4–8</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Build</div>
+        <div class="step-desc">Theme dev, sections, apps, integrations, content load, redirects.</div>
+        <span class="step-time">Day 6–12</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">05</div>
+        <div class="step-title">QA</div>
+        <div class="step-desc">Devices, browsers, checkout dry-runs, pixel verify, speed pass.</div>
+        <span class="step-time">Day 12–14</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">06</div>
+        <div class="step-title">Launch</div>
+        <div class="step-desc">Live. DNS cut, monitoring on, dashboards open. Optimize starts.</div>
+        <span class="step-time">Day 14 →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="stack">
+  <div class="section-label reveal">What we build with</div>
+  <h2 class="section-heading reveal">The stack, the apps, the integrations.</h2>
+  <div class="stack-grid">
+    <div class="stack-cell reveal">
+      <div class="stack-cat">Themes / Framework</div>
+      <ul class="stack-items">
+        <li>Liquid <span>theme dev</span></li>
+        <li>Online Store 2.0 <span>sections + blocks</span></li>
+        <li>Hydrogen <span>headless</span></li>
+        <li>Remix <span>custom storefronts</span></li>
+      </ul>
+    </div>
+    <div class="stack-cell reveal">
+      <div class="stack-cat">Conversion Apps</div>
+      <ul class="stack-items">
+        <li>Klaviyo <span>email / SMS</span></li>
+        <li>Yotpo / Judge.me <span>reviews</span></li>
+        <li>Recharge <span>subscriptions</span></li>
+        <li>Rebuy <span>upsell / cross-sell</span></li>
+      </ul>
+    </div>
+    <div class="stack-cell reveal">
+      <div class="stack-cat">Tracking / Analytics</div>
+      <ul class="stack-items">
+        <li>GA4 + GTM <span>events</span></li>
+        <li>Meta Pixel + CAPI <span>server-side</span></li>
+        <li>TikTok Pixel <span>conversion</span></li>
+        <li>Triple Whale <span>attribution</span></li>
+      </ul>
+    </div>
+    <div class="stack-cell reveal">
+      <div class="stack-cat">Kuwait-specific</div>
+      <ul class="stack-items">
+        <li>Knet payment <span>local gateway</span></li>
+        <li>Tabby / Tamara <span>BNPL</span></li>
+        <li>Bilingual <span>AR + EN</span></li>
+        <li>WhatsApp checkout <span>local UX</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <div class="quote-mark">"</div>
+    <div class="quote-text reveal">
+      We'd been on Salla for three years and couldn't get the conversion above 1.7%. Bricks rebuilt the store in twenty-one days. Three months later we're at 2.6% on the same traffic — and the team actually <em>shows us</em> what they're testing.
+    </div>
+    <div class="quote-attr">
+      <span class="name">Operator</span> Hawalli Threads · Streetwear, Kuwait
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="pkg" id="packages">
+  <div class="section-label reveal">Pricing</div>
+  <h2 class="section-heading reveal">Project work. Real numbers.</h2>
+
+  <div class="pkg-grid">
+    <div class="pkg-card reveal" data-cursor="grow">
+      <div class="pkg-name">Customize</div>
+      <div class="pkg-target">Tweak existing Shopify</div>
+      <div class="pkg-amount"><sup>FROM</sup><strong>1,500</strong></div>
+      <div class="pkg-currency">KWD · One-time · 2 weeks</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">Theme customization</li>
+        <li class="pkg-feature">PDP + cart redesign</li>
+        <li class="pkg-feature">Speed optimization pass</li>
+        <li class="pkg-feature">Pixel + tracking audit</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20the%20Shopify%20Customize%20package" class="pkg-cta">WhatsApp →</a>
+    </div>
+
+    <div class="pkg-card reveal" data-cursor="grow">
+      <div class="pkg-name">Migrate</div>
+      <div class="pkg-target">Salla / Woo / Magento → Shopify</div>
+      <div class="pkg-amount"><sup>FROM</sup><strong>2,500</strong></div>
+      <div class="pkg-currency">KWD · One-time · 3 weeks</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">8-phase migration protocol</li>
+        <li class="pkg-feature">Product + order import</li>
+        <li class="pkg-feature">301 redirect mapping</li>
+        <li class="pkg-feature">SEO + checkout preservation</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20the%20Shopify%20Migrate%20package" class="pkg-cta">WhatsApp →</a>
+    </div>
+
+    <div class="pkg-card featured reveal" data-cursor="grow">
+      <div class="pkg-tag">Most Popular</div>
+      <div class="pkg-name">Build</div>
+      <div class="pkg-target">New store · ground-up</div>
+      <div class="pkg-amount"><sup>FROM</sup><strong>3,500</strong></div>
+      <div class="pkg-currency">KWD · One-time · 4–6 weeks</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">Custom theme + sections</li>
+        <li class="pkg-feature">Funnel-mapped UX</li>
+        <li class="pkg-feature">App + integration stack</li>
+        <li class="pkg-feature">AR + EN bilingual setup</li>
+        <li class="pkg-feature">Knet + Tabby ready</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20the%20Shopify%20Build%20package" class="pkg-cta">WhatsApp →</a>
+    </div>
+
+    <div class="pkg-card reveal" data-cursor="grow">
+      <div class="pkg-name">Optimize</div>
+      <div class="pkg-target">Ongoing CRO retainer</div>
+      <div class="pkg-amount"><sup>FROM</sup><strong>950</strong></div>
+      <div class="pkg-currency">KWD / Month · Retainer</div>
+      <ul class="pkg-features">
+        <li class="pkg-feature">CRO audit + roadmap</li>
+        <li class="pkg-feature">2–4 A/B tests / month</li>
+        <li class="pkg-feature">Page-speed monitoring</li>
+        <li class="pkg-feature">Monthly strategy review</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20the%20Shopify%20Optimize%20retainer" class="pkg-cta">WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label reveal">Common questions</div>
+  <h2 class="section-heading reveal">Asked before you ask.</h2>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>Why not Salla? It's local.</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Salla is fine to start. It stops being fine the moment you want a custom checkout, server-side tracking, real subscriptions, or fast page-speed at scale. Shopify gives you the global app ecosystem, real Hydrogen-class performance, and a developer pool that isn't 8 people deep.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>Do you do Shopify Plus?</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Yes — for stores with the volume to need it. Plus unlocks checkout extensibility, B2B, scripts, launchpad, and shop campaigns. We'll tell you honestly when you outgrow regular Shopify; most Kuwait SMBs don't need Plus until they cross ~50K KWD/month in revenue.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>What happens to my Salla data?</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Products, collections, customers, and historical orders all move. We map every legacy URL to its new Shopify path with 301 redirects so SEO doesn't tank. Checkout never goes down — we cut DNS once the new store is signed off, not before.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>Can I see designs before I commit to the build?</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Yes. Every build starts with a paid concept phase — a fully designed homepage and PDP in Figma, signed off before a line of Liquid is written. If you hate it, you walk away with the Figma and we stop. We don't ship surprises.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>Bilingual — AR and EN?</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Native. We build with Shopify Markets + Translate &amp; Adapt for proper localized URLs, hreflang, and AR-LTR/RTL handling at the theme level — not a half-baked translation app dropdown.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <span>What's not included?</span>
+      <span class="faq-toggle">+</span>
+    </div>
+    <div class="faq-a">Product photography, Shopify app subscription fees, and ad spend. We'll quote photography separately if needed and recommend the app stack — you own the subscriptions, so you keep them on cancellation.</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2 class="reveal">Send us your store.<br>We'll send back an <em>audit.</em></h2>
+  <div class="final-ctas reveal">
+    <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20a%20free%20Shopify%20audit" class="cta-primary magnetic" data-cursor="grow">
+      <span>WhatsApp — Free 24h audit</span>
+      <span class="cta-arrow">→</span>
+    </a>
+    <a href="https://cal.com/bricks" class="cta-secondary magnetic" data-cursor="grow">
+      <span>Or book a 20-min call</span>
+      <span class="cta-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <img src="bricks-logo.png" alt="Bricks" class="footer-logo">
+    <div>Bricks Design Company L.L.C<br>Kuwait City, Kuwait</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Services</div>
+    <div class="footer-col-title-row"><a href="index.html#services">Performance Ads</a></div>
+    <div class="footer-col-title-row"><a href="seo.html">SEO</a></div>
+    <div class="footer-col-title-row"><a href="shopify.html">Shopify</a></div>
+    <div class="footer-col-title-row"><a href="index.html#services">WhatsApp API</a></div>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <div class="footer-col-title-row"><a href="https://wa.me/96500000000">WhatsApp →</a></div>
+    <div class="footer-col-title-row"><a href="https://cal.com/bricks">Book a call →</a></div>
+    <div class="footer-col-title-row"><a href="mailto:hello@bricks.com.kw">hello@bricks.com.kw</a></div>
+    <div style="margin-top:18px;">© 2026 — All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFine = window.matchMedia('(pointer: fine)').matches;
+
+  // === CURSOR ===
+  if (isFine && !prefersReduce) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+    const loop = () => {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.querySelectorAll('[data-cursor="grow"], a, button, input, .magnetic').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('grow'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('grow'));
+    });
+  }
+
+  // === SCROLL PROGRESS + NAV ===
+  const progress = document.querySelector('.scroll-progress');
+  const nav = document.querySelector('nav');
+  document.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 60);
+  }, { passive: true });
+
+  // === REVEAL ===
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const siblings = [...entry.target.parentNode.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('in'), Math.min(idx, 5) * 80);
+        ro.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // === MAGNETIC ===
+  if (isFine && !prefersReduce) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      const s = 0.22;
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * s;
+        const y = (e.clientY - (r.top + r.height / 2)) * s;
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // === FAQ ===
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // === ANIMATED COUNTERS ===
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const isPct = suffix === '%';
+      const isM = el.innerHTML.includes('<sup>M</sup>');
+      const isD = el.innerHTML.includes('<sup>d</sup>');
+      const hasPlus = el.innerHTML.includes('class="acc">+');
+      const duration = 1600;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const v = target * easeOutCubic(t);
+        const formatted = decimals ? v.toFixed(decimals) : Math.floor(v).toLocaleString();
+        let html = prefix + formatted;
+        if (isPct) html = (hasPlus ? '<span class="acc">+</span>' : '') + formatted + '<sup>%</sup>';
+        else if (isM) html = prefix + formatted + '<sup>M</sup>';
+        else if (isD) html = formatted + '<sup>d</sup>';
+        el.innerHTML = html;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // === STOREFRONT MOCK ANIMATIONS ===
+  const cartEl = document.getElementById('smCart');
+  const cartCountEl = document.getElementById('smCartCount');
+  const addBtn = document.getElementById('smAddCart');
+  const variants = document.querySelectorAll('.sm-variant');
+  const metricCR = document.getElementById('metricCR');
+  const metricSpeed = document.getElementById('metricSpeed');
+  const crValue = document.getElementById('crValue');
+  const speedValue = document.getElementById('speedValue');
+
+  // Variant click toggle
+  variants.forEach(v => {
+    v.addEventListener('click', () => {
+      variants.forEach(x => x.classList.remove('selected'));
+      v.classList.add('selected');
+    });
+  });
+
+  // Add-to-cart click
+  let cartCount = 0;
+  const bumpCart = () => {
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    cartEl.classList.add('bump');
+    addBtn.classList.add('pulse');
+    setTimeout(() => { cartEl.classList.remove('bump'); addBtn.classList.remove('pulse'); }, 500);
+  };
+  addBtn.addEventListener('click', bumpCart);
+
+  // Metric pills animation on storefront visible
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      // Show metric pills
+      setTimeout(() => metricSpeed.classList.add('show'), 400);
+      setTimeout(() => metricCR.classList.add('show'), 700);
+
+      // Animate CR value
+      const t0 = performance.now();
+      const animate = (now) => {
+        const t = Math.min((now - t0) / 1500, 1);
+        const e = easeOutCubic(t);
+        const cr = Math.round(28 * e);
+        crValue.textContent = '+' + cr + '%';
+        const speed = (5.2 - (5.2 - 1.4) * e).toFixed(1);
+        speedValue.textContent = speed + 's';
+        if (t < 1) requestAnimationFrame(animate);
+      };
+      setTimeout(() => requestAnimationFrame(animate), 800);
+
+      // Auto-demo: variant cycle + add to cart after 2.5s
+      if (!prefersReduce) {
+        setTimeout(() => {
+          variants.forEach((v, i) => {
+            setTimeout(() => {
+              variants.forEach(x => x.classList.remove('selected'));
+              v.classList.add('selected');
+            }, i * 700);
+          });
+        }, 2200);
+        setTimeout(() => { bumpCart(); }, 4600);
+      }
+
+      heroObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  if (metricCR) heroObserver.observe(metricCR.parentElement);
+})();
+</script>
+
+</body>
+</html>
