@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bricks — Performance Marketing, Kuwait</title>
+<meta name="description" content="Kuwait-based performance marketing agency. Meta, Google, TikTok, Snap, Shopify, WhatsApp. Live in 14 days. Reporting that doesn't lie." />
+<meta property="og:title" content="Bricks — Performance Marketing, Kuwait" />
+<meta property="og:description" content="Numbers, not likes. Full-stack performance marketing in Kuwait." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Taro:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bricks-logo.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f3f6fc;
+    --ink: #090b19;
+    --ink-soft: #626d86;
+    --rule: #090b19;
+    --accent: #ff5330;
+    --accent-deep: #c63a17;
+    --muted: #889ea8;
+    --line: rgba(9, 11, 25, 0.10);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Taro', serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* === CUSTOM CURSOR === */
+  @media (pointer: fine) {
+    body { cursor: none; }
+    a, button, .service-row, .faq-item, .price-card, .stat,
+    input, select, .magnetic, [data-cursor="grow"] { cursor: none; }
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 6px; height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.12s var(--ease-out), background 0.2s;
+    }
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
+    }
+    .cursor-ring.grow {
+      width: 72px; height: 72px;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--accent);
+    }
+    .cursor-ring.shrink {
+      width: 0; height: 0; border-color: transparent;
+    }
+  }
+
+  /* === SCROLL PROGRESS === */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 9998;
+    width: 0;
+    transition: width 0.05s linear;
+    pointer-events: none;
+  }
+
+  /* === SECTION INDICATOR === */
+  .section-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .section-dots.visible { opacity: 1; }
+  .section-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    transition: all 0.3s var(--ease-out);
+    position: relative;
+  }
+  .section-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.4);
+  }
+  .section-dot::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 4px 10px;
+    border: 1px solid var(--ink);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .section-dot:hover::after { opacity: 1; transform: translateY(-50%) translateX(-4px); }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s var(--ease-out);
+  }
+  nav.scrolled { padding: 12px 40px; }
+  .logo-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: revealLogo 0.8s var(--ease-out) 0.3s forwards;
+  }
+  @keyframes revealLogo {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nav-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .nav-meta a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--ink);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-meta a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateY(101%);
+    transition: transform 0.3s var(--ease-out);
+    z-index: -1;
+  }
+  .nav-meta a:hover { color: var(--bg); }
+  .nav-meta a:hover::before { transform: translateY(0); }
+  .nav-meta a span { position: relative; z-index: 1; }
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+  }
+
+  /* === HERO === */
+  .hero {
+    padding: 160px 40px 100px;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.1s forwards;
+  }
+  .hero-meta span:not(:last-child)::after {
+    content: '/';
+    margin-left: 16px;
+    color: var(--muted);
+  }
+  h1 {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 9vw, 152px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 40px;
+  }
+  h1 .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0 0.06em 0.06em 0;
+    margin: 0 -0.06em -0.06em 0;
+  }
+  h1 .word > span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: wordReveal 1s var(--ease-out) forwards;
+  }
+  @keyframes wordReveal {
+    to { transform: translateY(0); }
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    position: relative;
+  }
+  h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0.08em;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underline 0.8s var(--ease-out) 1.2s forwards;
+    opacity: 0.4;
+  }
+  @keyframes underline { to { transform: scaleX(1); } }
+  h1 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--accent);
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 70px;
+    align-items: end;
+  }
+  .hero-sub {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 0.9s forwards;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+  .cta-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease-out) 1.1s forwards;
+  }
+  .cta-primary, .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), background 0.25s, border-color 0.25s, color 0.25s;
+    border: 1.5px solid var(--ink);
+    min-width: 380px;
+    position: relative;
+    will-change: transform;
+  }
+  .cta-primary {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .cta-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .cta-secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  .cta-secondary:hover {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .cta-arrow {
+    font-size: 18px;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .cta-primary:hover .cta-arrow,
+  .cta-secondary:hover .cta-arrow { transform: translateX(6px); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === MARQUEE === */
+  .marquee {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin-top: 100px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .marquee-track {
+    display: flex;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap;
+    padding: 24px 0;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track span {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-size: 34px;
+    margin: 0 40px;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .marquee-track span:nth-child(odd) { color: var(--accent); }
+  .marquee-track span:hover { color: var(--accent); }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* === PROOF / STATS === */
+  .proof {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 140px 40px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .section-heading {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5.4vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 80px;
+    max-width: 880px;
+  }
+  .section-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1.5px solid var(--ink);
+    border-left: 1.5px solid var(--ink);
+  }
+  .stat {
+    padding: 44px 32px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--bg);
+    transition: background 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.5s var(--ease-out);
+    z-index: 0;
+  }
+  .stat:hover::before { transform: translateY(0); }
+  .stat:hover .stat-num,
+  .stat:hover .stat-label { color: var(--bg); }
+  .stat-num, .stat-label { position: relative; z-index: 1; transition: color 0.3s; }
+  .stat-num {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .stat-num sup {
+    font-size: 26px;
+    color: var(--accent);
+    vertical-align: top;
+    margin-left: 4px;
+  }
+  .stat:hover .stat-num sup { color: var(--ink); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .stat-asterisk {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 32px;
+    text-align: right;
+    font-style: italic;
+  }
+
+  /* === SERVICES === */
+  .services {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 140px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .services::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.18;
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-60px, 80px) scale(1.1); }
+  }
+  .services .section-label { color: var(--accent); }
+  .services .section-heading { color: var(--bg); }
+  .services-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .services-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .service-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.4s var(--ease-out);
+    position: relative;
+  }
+  .service-row:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+  .service-row-head {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr 200px;
+    gap: 40px;
+    padding: 40px 0;
+    align-items: baseline;
+    transition: padding 0.4s var(--ease-out);
+  }
+  .service-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 83, 48, 0.12) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .service-row:hover::before,
+  .service-row.open::before { opacity: 1; }
+  .service-row:hover .service-row-head,
+  .service-row.open .service-row-head { padding-left: 24px; }
+  .service-row:hover .service-name,
+  .service-row.open .service-name { color: var(--accent); }
+  .service-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+  }
+  .service-name {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+  .service-desc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+  }
+  .service-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .service-toggle {
+    width: 28px; height: 28px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: transform 0.4s var(--ease-out), background 0.3s;
+  }
+  .service-row.open .service-toggle {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .service-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s var(--ease-out);
+    position: relative;
+    z-index: 1;
+  }
+  .service-row.open .service-detail { max-height: 320px; }
+  .service-detail-inner {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr 200px;
+    gap: 40px;
+    padding: 0 0 40px 0;
+    transition: padding 0.4s var(--ease-out);
+  }
+  .service-row.open .service-detail-inner { padding-left: 24px; }
+  .service-detail-content {
+    grid-column: 2 / 4;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .service-detail-content ul {
+    list-style: none;
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+  }
+  .service-detail-content li {
+    padding-left: 18px;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .service-detail-content li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* === MANIFESTO === */
+  .manifesto {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 160px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .manifesto-quote {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(28px, 3.8vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .manifesto-quote em {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .manifesto-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .bullet {
+    padding-left: 32px;
+    position: relative;
+    border-left: 2px solid var(--ink);
+    transition: border-color 0.3s, padding-left 0.4s var(--ease-out);
+  }
+  .bullet:hover { border-color: var(--accent); padding-left: 40px; }
+  .bullet-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .bullet-text {
+    font-family: 'Taro', serif;
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* === PROCESS === */
+  .process {
+    background: var(--bg-soft);
+    padding: 140px 40px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .process-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 70px;
+  }
+  .process-step {
+    padding: 36px 32px;
+    border-right: 1px solid var(--ink);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:hover { background: var(--bg); }
+  .process-step:last-child { border-right: none; }
+  .process-step::before {
+    content: '';
+    position: absolute;
+    top: 36px; right: -6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    border: 1.5px solid var(--ink);
+    transition: background 0.3s;
+  }
+  .process-step:hover::before { background: var(--accent); border-color: var(--accent); }
+  .process-step:last-child::before { display: none; }
+  .step-num {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 84px;
+    line-height: 0.9;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-family: 'Taro', serif;
+    font-weight: 600;
+    font-size: 24px;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .step-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-top: 16px;
+    display: block;
+  }
+
+  /* === ONBOARDING TIMELINE === */
+  .onboard {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 160px 40px;
+  }
+  .onboard-rail {
+    position: relative;
+    margin-top: 80px;
+    padding-left: 80px;
+    --rail-progress: 0%;
+  }
+  .onboard-rail::before {
+    content: '';
+    position: absolute;
+    left: 31px;
+    top: 32px; bottom: 32px;
+    width: 2px;
+    background: var(--line);
+  }
+  .onboard-rail::after {
+    content: '';
+    position: absolute;
+    left: 31px;
+    top: 32px;
+    width: 2px;
+    height: var(--rail-progress, 0%);
+    background: var(--accent);
+    transition: height 0.18s linear;
+    max-height: calc(100% - 64px);
+  }
+  .onboard-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    padding: 28px 0 48px;
+    align-items: start;
+  }
+  .onboard-step:last-child { padding-bottom: 0; }
+  .onboard-step::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -65px;
+    top: 32px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: all 0.4s var(--ease-out);
+    z-index: 2;
+  }
+  .onboard-step.active::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 0 0 6px rgba(255, 83, 48, 0.12);
+  }
+  .onboard-step-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .onboard-step-title {
+    font-family: 'Taro', serif;
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .onboard-step-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .onboard-step-see {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    padding: 18px 22px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .onboard-step-see strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .onboard-step-see ul {
+    list-style: none;
+  }
+  .onboard-step-see li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .onboard-step-see li::before {
+    content: '↳';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* dashboard mock for step 5 */
+  .mock-dashboard {
+    margin-top: 20px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 22px 24px;
+    border: 1.5px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .mock-dashboard::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .mock-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.7);
+  }
+  .mock-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .mock-live::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  .mock-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .mock-cell {
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 16px;
+  }
+  .mock-cell:first-child { border-left: none; padding-left: 0; }
+  .mock-cell-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+  .mock-cell-value {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .mock-cell-value sup {
+    font-size: 13px;
+    color: var(--accent);
+    margin-left: 3px;
+    vertical-align: top;
+  }
+  .mock-cell-trend {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* === ROI CALCULATOR === */
+  .calc {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 160px 40px;
+  }
+  .calc-shell {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    margin-top: 70px;
+    align-items: start;
+  }
+  .calc-controls {
+    background: var(--bg-soft);
+    border: 1.5px solid var(--ink);
+    padding: 44px 36px;
+  }
+  .calc-row { margin-bottom: 36px; }
+  .calc-row:last-child { margin-bottom: 0; }
+  .calc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .calc-value {
+    font-family: 'Taro', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .calc-value .unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    outline: none;
+    cursor: pointer;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .calc-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  .calc-slider::-moz-range-thumb {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .calc-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 10px;
+  }
+  .calc-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .calc-option {
+    padding: 14px 8px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--ink);
+  }
+  .calc-option:hover { background: var(--ink); color: var(--bg); }
+  .calc-option.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+
+  .calc-results {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .calc-results::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .calc-result-row {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+  }
+  .calc-result-row:first-child { padding-top: 0; }
+  .calc-result-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .calc-result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6px;
+  }
+  .calc-result-value {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--bg);
+  }
+  .calc-result-value .pos { color: var(--accent); }
+  .calc-result-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 6px;
+  }
+  .calc-disclaimer {
+    margin-top: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* === PRICING === */
+  .pricing {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 160px 40px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 70px;
+  }
+  .price-card {
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    padding: 44px 36px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  }
+  .price-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .price-card.featured {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .price-card.featured:hover {
+    box-shadow: 8px 8px 0 var(--accent);
+  }
+  .price-card.featured .price-name { color: var(--bg); }
+  .price-card.featured .price-amount { color: var(--accent); }
+  .price-card.featured .price-feature { border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+
+  .price-tag {
+    position: absolute;
+    top: -1px; right: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    font-weight: 600;
+  }
+  .price-name {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .price-target {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .price-amount {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: 68px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .price-currency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .price-card.featured .price-currency { color: rgba(255,255,255,0.6); }
+  .price-features {
+    list-style: none;
+    margin-bottom: 32px;
+    flex: 1;
+  }
+  .price-feature {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+  }
+  .price-feature::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .price-cta {
+    display: block;
+    text-align: center;
+    padding: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .price-card.featured .price-cta {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .price-cta:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .price-card.featured .price-cta:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* === FAQ === */
+  .faq {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 140px 40px;
+  }
+  .faq-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .faq .section-heading { color: var(--bg); }
+  .faq-item {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 30px 0;
+    cursor: pointer;
+  }
+  .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .faq-q {
+    font-family: 'Taro', serif;
+    font-size: 26px;
+    font-weight: 400;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s;
+    gap: 24px;
+    letter-spacing: -0.01em;
+  }
+  .faq-item:hover .faq-q { color: var(--accent); }
+  .faq-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--accent);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    max-width: 820px;
+  }
+  .faq-item.open .faq-a {
+    max-height: 320px;
+    padding-top: 18px;
+  }
+
+  /* === FINAL CTA === */
+  .final-cta {
+    padding: 180px 40px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .final-cta h2 {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 8.5vw, 132px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 56px;
+  }
+  .final-cta h2 em { color: var(--accent); font-style: italic; font-weight: 400; }
+  .final-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1.5px solid var(--ink);
+    padding: 56px 40px 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+  .footer-logo {
+    height: 36px;
+    width: auto;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .footer-col-title {
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .footer-col-title-row { margin-bottom: 10px; }
+
+  /* === REVEAL UTILITY === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal-left.in {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    nav.scrolled { padding: 10px 20px; }
+    .nav-meta { gap: 12px; }
+    .nav-meta span:first-child { display: none; }
+    .logo-img { height: 22px; }
+    .section-dots { display: none; }
+    .hero { padding: 110px 20px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cta-primary, .cta-secondary { min-width: 100%; }
+    .marquee-track span { font-size: 24px; margin: 0 24px; }
+    .proof, .pricing, .manifesto, .final-cta, .calc { padding-left: 20px; padding-right: 20px; }
+    .proof { padding-top: 80px; padding-bottom: 80px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 28px 20px; }
+    .stat-num { font-size: 56px; }
+    .services { padding: 80px 20px; }
+    .service-row-head { grid-template-columns: 1fr; gap: 8px; padding: 28px 0; }
+    .service-detail-inner { grid-template-columns: 1fr; padding: 0 0 24px 0; }
+    .service-detail-content { grid-column: 1; }
+    .service-detail-content ul { grid-template-columns: 1fr; }
+    .service-num { font-size: 11px; }
+    .service-name { font-size: 26px; }
+    .service-tag { text-align: left; justify-content: flex-start; }
+    .manifesto { grid-template-columns: 1fr; gap: 48px; padding: 80px 20px; }
+    .process { padding: 80px 20px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-step { border-right: none; border-bottom: 1px solid var(--ink); }
+    .process-step:last-child { border-bottom: none; }
+    .process-step::before { display: none; }
+    .onboard { padding: 80px 20px; }
+    .onboard-rail { padding-left: 50px; margin-top: 40px; }
+    .onboard-rail::before, .onboard-rail::after { left: 16px; }
+    .onboard-step { grid-template-columns: 1fr; gap: 14px; padding: 16px 0 36px; }
+    .onboard-step::before { left: -49px; }
+    .onboard-step-title { font-size: 26px; }
+    .mock-dashboard { padding: 18px 18px; }
+    .mock-grid { grid-template-columns: 1fr; gap: 14px; }
+    .mock-cell { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; }
+    .mock-cell:first-child { border-top: none; padding-top: 0; }
+    .mock-cell-value { font-size: 26px; }
+    .calc { padding-top: 80px; padding-bottom: 80px; }
+    .calc-shell { grid-template-columns: 1fr; gap: 24px; }
+    .calc-controls, .calc-results { padding: 28px 24px; }
+    .calc-result-value { font-size: 38px; }
+    .pricing { padding-top: 80px; padding-bottom: 80px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .faq { padding: 80px 20px; }
+    .faq-q { font-size: 19px; }
+    .final-cta { padding: 100px 20px; }
+    footer { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .marquee-track { animation: none; }
+    body { cursor: auto !important; }
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="section-dots" aria-hidden="true">
+  <a href="#top" class="section-dot" data-section="top" data-label="Top"></a>
+  <a href="#proof" class="section-dot" data-section="proof" data-label="Proof"></a>
+  <a href="#services" class="section-dot" data-section="services" data-label="Services"></a>
+  <a href="#process" class="section-dot" data-section="process" data-label="Process"></a>
+  <a href="#onboard" class="section-dot" data-section="onboard" data-label="Onboarding"></a>
+  <a href="#calc" class="section-dot" data-section="calc" data-label="Calculator"></a>
+  <a href="#pricing" class="section-dot" data-section="pricing" data-label="Pricing"></a>
+  <a href="#faq" class="section-dot" data-section="faq" data-label="FAQ"></a>
+  <a href="#contact" class="section-dot" data-section="contact" data-label="Contact"></a>
+</div>
+
+<nav>
+  <a href="#top" style="display:block;line-height:0;" data-cursor="grow"><img src="bricks-logo.png" alt="Bricks" class="logo-img"></a>
+  <div class="nav-meta">
+    <span><span class="status-dot"></span>Booking Q2 clients</span>
+    <a href="#contact"><span>Start →</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-meta">
+    <span>EST. KUWAIT</span>
+    <span>PERFORMANCE / SHOPIFY / BRAND</span>
+    <span>FILE 001</span>
+  </div>
+  <h1 data-split>
+    <span class="strike">Boosting posts</span><br>
+    is not <em>marketing.</em>
+  </h1>
+  <div class="hero-grid">
+    <p class="hero-sub">
+      Bricks is a Kuwait-based performance agency for operators who care about <strong>numbers, not likes</strong>. We build the full stack — pixels, funnels, creative, and reporting — so every dinar you spend is tracked, attributed, and accountable.
+    </p>
+    <div class="cta-stack">
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20a%20free%20audit" class="cta-primary magnetic" data-cursor="grow">
+        <span>WhatsApp — Free audit in 24h</span>
+        <span class="cta-arrow">→</span>
+      </a>
+      <a href="https://cal.com/bricks" class="cta-secondary magnetic" data-cursor="grow">
+        <span>Or book a 20-min call</span>
+        <span class="cta-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Meta Ads</span><span>•</span>
+    <span>Google Search</span><span>•</span>
+    <span>Shopify Builds</span><span>•</span>
+    <span>Conversion Tracking</span><span>•</span>
+    <span>WhatsApp API</span><span>•</span>
+    <span>Snapchat &amp; TikTok</span><span>•</span>
+    <span>SEO / SEM</span><span>•</span>
+    <span>Meta Ads</span><span>•</span>
+    <span>Google Search</span><span>•</span>
+    <span>Shopify Builds</span><span>•</span>
+    <span>Conversion Tracking</span><span>•</span>
+    <span>WhatsApp API</span><span>•</span>
+    <span>Snapchat &amp; TikTok</span><span>•</span>
+    <span>SEO / SEM</span><span>•</span>
+  </div>
+</div>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="section-label reveal">The Receipts</div>
+  <h2 class="section-heading reveal">Numbers we like to talk about, because we have <em>them.</em></h2>
+  <div class="stats-grid">
+    <div class="stat reveal" data-cursor="grow">
+      <div class="stat-num" data-count="7.4" data-suffix="x" data-decimals="1">0<sup>x</sup></div>
+      <div class="stat-label">Avg. Return on Ad Spend across active retainers</div>
+    </div>
+    <div class="stat reveal" data-cursor="grow">
+      <div class="stat-num" data-count="0" data-prefix="$" data-decimals="2">$0.00</div>
+      <div class="stat-label">Wasted on boosted posts. Ever.</div>
+    </div>
+    <div class="stat reveal" data-cursor="grow">
+      <div class="stat-num" data-count="14" data-suffix="d">0<sup>d</sup></div>
+      <div class="stat-label">From kickoff to live, attributed campaigns</div>
+    </div>
+    <div class="stat reveal" data-cursor="grow">
+      <div class="stat-num" data-count="38">0</div>
+      <div class="stat-label">Active SMB and e-commerce accounts under management</div>
+    </div>
+  </div>
+  <p class="stat-asterisk reveal">* Aggregate figures across active client portfolio. Specific case studies on request.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label reveal">What we do</div>
+    <h2 class="section-heading reveal">A full marketing stack. Not a slice of one.</h2>
+    <div class="services-list">
+      <div class="service-row reveal" data-cursor="grow">
+        <div class="service-row-head">
+          <div class="service-num">01</div>
+          <div class="service-name">Performance Ads</div>
+          <div class="service-desc">Meta, Google, TikTok, Snap. Built from the conversion backwards — pixel, audience, creative, offer.</div>
+          <div class="service-tag"><span>Core Retainer</span><span class="service-toggle">+</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="service-detail-inner">
+            <div class="service-detail-content">
+              We don't run "campaigns" — we run accountable systems. Pixel hygiene, audience laddering, three creative angles in test, weekly trims, monthly scale plans. We touch ad accounts daily, not when reports are due.
+              <ul>
+                <li>Meta Ads Manager</li>
+                <li>Google Ads + GA4</li>
+                <li>TikTok Ads</li>
+                <li>Snapchat Ads</li>
+                <li>Conversions API</li>
+                <li>UTM governance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="service-row reveal" data-cursor="grow">
+        <div class="service-row-head">
+          <div class="service-num">02</div>
+          <div class="service-name">Shopify Builds</div>
+          <div class="service-desc">Conversion-driven storefronts. We design the funnel, then the theme — not the other way around.</div>
+          <div class="service-tag"><span>Project + Retainer</span><span class="service-toggle">+</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="service-detail-inner">
+            <div class="service-detail-content">
+              Theme-level customization built for AOV and repeat rate, not for designer awards. Page-speed tuned, mobile-first, conversion-mapped from PDP to thank-you page. Migration from Salla, WooCommerce, and Magento welcome.
+              <ul>
+                <li>Theme customization</li>
+                <li>Checkout flow</li>
+                <li>Page speed audit</li>
+                <li>Salla → Shopify</li>
+                <li>Apps consolidation</li>
+                <li>Subscriptions setup</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="service-row reveal" data-cursor="grow">
+        <div class="service-row-head">
+          <div class="service-num">03</div>
+          <div class="service-name">Digital Presence Setup</div>
+          <div class="service-desc">Pixels, GA4, GTM, Conversion API, Google Business, reporting. The plumbing that makes everything else work.</div>
+          <div class="service-tag"><span>One-time + Care</span><span class="service-toggle">+</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="service-detail-inner">
+            <div class="service-detail-content">
+              The boring, expensive infrastructure that most agencies skip and then blame. We set the foundation so attribution is honest, dashboards are useful, and bid algorithms get signal that actually means something.
+              <ul>
+                <li>Pixel + CAPI install</li>
+                <li>GTM container</li>
+                <li>GA4 events</li>
+                <li>Looker Studio</li>
+                <li>Google Business</li>
+                <li>UTM convention</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="service-row reveal" data-cursor="grow">
+        <div class="service-row-head">
+          <div class="service-num">04</div>
+          <div class="service-name">WhatsApp API</div>
+          <div class="service-desc">Broadcast, automation, conversion tracking. Where Kuwait buys, sells, and books.</div>
+          <div class="service-tag"><span>Setup + Monthly</span><span class="service-toggle">+</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="service-detail-inner">
+            <div class="service-detail-content">
+              Official WhatsApp Business API integrations — broadcasts that don't get flagged, click-to-WA ads with proper conversion tracking, automations that handle the first 80% of inbound. Built for the channel that actually closes in Kuwait.
+              <ul>
+                <li>WABA setup</li>
+                <li>Click-to-WhatsApp ads</li>
+                <li>Broadcast templates</li>
+                <li>Auto-replies</li>
+                <li>CRM sync</li>
+                <li>Conversion events</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="service-row reveal" data-cursor="grow">
+        <div class="service-row-head">
+          <div class="service-num">05</div>
+          <div class="service-name">Creative Production</div>
+          <div class="service-desc">Raw, native, scroll-stopping. We shoot for the algorithm, not the awards.</div>
+          <div class="service-tag"><span>Add-on</span><span class="service-toggle">+</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="service-detail-inner">
+            <div class="service-detail-content">
+              Statics, UGC-style videos, founder-talking-head edits, product demos. Briefed from what's winning in your account, not from a moodboard. Iteration cycles measured in days, not deck reviews.
+              <ul>
+                <li>Static ads</li>
+                <li>UGC videos</li>
+                <li>Product demos</li>
+                <li>Reels &amp; TikToks</li>
+                <li>Founder content</li>
+                <li>Weekly refresh</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div>
+    <div class="section-label reveal">Why Bricks</div>
+    <p class="manifesto-quote reveal">
+      Most agencies sell <em>activity.</em> We sell <em>outcomes.</em>
+      <br><br>
+      If the report doesn't show growth, the report doesn't get sent.
+    </p>
+  </div>
+  <div class="manifesto-bullets">
+    <div class="bullet reveal">
+      <div class="bullet-num">01 / Strategy First</div>
+      <div class="bullet-text">We don't post until the funnel makes sense. Pixel, offer, audience, creative — in that order.</div>
+    </div>
+    <div class="bullet reveal">
+      <div class="bullet-num">02 / Built in Kuwait</div>
+      <div class="bullet-text">We know the market, the platforms, the buying behavior, the holidays, the timing. Local context beats imported playbooks.</div>
+    </div>
+    <div class="bullet reveal">
+      <div class="bullet-num">03 / Live Reporting</div>
+      <div class="bullet-text">Always-on dashboards. You see what we see, when we see it. No monthly PDF performance theatre.</div>
+    </div>
+    <div class="bullet reveal">
+      <div class="bullet-num">04 / Operator Mindset</div>
+      <div class="bullet-text">We've built and run businesses. We pitch tactics we'd actually use with our own money.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-label reveal">How it works</div>
+    <h2 class="section-heading reveal">Live in 14 days. <em>Optimizing</em> from day 15.</h2>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Audit</div>
+        <div class="step-desc">We pull your ad accounts, pixels, GA, and site. Tell you what's broken, what's leaking, what's salvageable.</div>
+        <span class="step-time">Day 1–2</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Setup</div>
+        <div class="step-desc">Tracking fixed, audiences built, creative briefs locked, offer sharpened. The plumbing first.</div>
+        <span class="step-time">Day 3–7</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Launch</div>
+        <div class="step-desc">Campaigns live across chosen channels. Three creative angles, controlled budget, structured tests.</div>
+        <span class="step-time">Day 8–14</span>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Iterate</div>
+        <div class="step-desc">Weekly reporting, monthly strategy, continuous creative refresh. Scale what's working, kill what isn't.</div>
+        <span class="step-time">Day 15 →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="onboard" id="onboard">
+  <div class="section-label reveal">After you say yes</div>
+  <h2 class="section-heading reveal">From signed proposal to daily reports. <em>In a week.</em></h2>
+
+  <div class="onboard-rail">
+    <div class="onboard-step reveal" data-num="01">
+      <div>
+        <div class="onboard-step-day">Day 0</div>
+        <h3 class="onboard-step-title">Proposal approved.</h3>
+      </div>
+      <div>
+        <p class="onboard-step-desc">You sign off on scope, channels, and budget. Welcome packet hits your inbox the same day with team intros and a kickoff calendar invite.</p>
+        <div class="onboard-step-see">
+          <strong>What lands in your inbox</strong>
+          <ul>
+            <li>Signed SOW + welcome packet</li>
+            <li>Named strategist + media buyer</li>
+            <li>Kickoff calendar invite</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboard-step reveal" data-num="02">
+      <div>
+        <div class="onboard-step-day">Day 1</div>
+        <h3 class="onboard-step-title">First invoice paid.</h3>
+      </div>
+      <div>
+        <p class="onboard-step-desc">Clean billing first — 50% upfront for project work, monthly in advance for retainers. We don't burn cycles before money clears.</p>
+        <div class="onboard-step-see">
+          <strong>How payment works</strong>
+          <ul>
+            <li>Invoice via wire, K-Net, or Stripe</li>
+            <li>Payment confirmed within the hour</li>
+            <li>Dedicated channel opens on Slack or WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboard-step reveal" data-num="03">
+      <div>
+        <div class="onboard-step-day">Day 1–2</div>
+        <h3 class="onboard-step-title">Onboarding form goes out.</h3>
+      </div>
+      <div>
+        <p class="onboard-step-desc">One shared form covers brand, offer, audiences, creative assets, and platform access. Your team fills it once — we don't re-ask. Target completion: 24 hours from receipt.</p>
+        <div class="onboard-step-see">
+          <strong>What we collect</strong>
+          <ul>
+            <li>Brand kit + tone-of-voice</li>
+            <li>Offer + USP + objection map</li>
+            <li>Customer personas + exclusion lists</li>
+            <li>Existing assets + platform access checklist</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboard-step reveal" data-num="04">
+      <div>
+        <div class="onboard-step-day">Day 2–7</div>
+        <h3 class="onboard-step-title">We set up every platform.</h3>
+      </div>
+      <div>
+        <p class="onboard-step-desc">We provision, audit, or rebuild every relevant platform — Meta Business, Google Ads, GA4, GTM, Conversions API, WhatsApp BSP, Shopify. Standardized, documented, handed off in writing.</p>
+        <div class="onboard-step-see">
+          <strong>The setup checklist</strong>
+          <ul>
+            <li>Meta Business Manager</li>
+            <li>Google Ads + GA4 + GTM</li>
+            <li>Conversions API (server-side)</li>
+            <li>WhatsApp Business API</li>
+            <li>Shopify pixel + events</li>
+            <li>UTM &amp; naming convention</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="onboard-step reveal" data-num="05">
+      <div>
+        <div class="onboard-step-day">Day 8 →</div>
+        <h3 class="onboard-step-title">Daily reporting goes live.</h3>
+      </div>
+      <div>
+        <p class="onboard-step-desc">Our in-house reporting tool pushes a daily dashboard the moment campaigns launch. Spend, results, ROAS, creative leaderboard — you see what we see, every morning. No monthly PDF performance theatre.</p>
+        <div class="mock-dashboard">
+          <div class="mock-bar">
+            <span>BRICKS · DAILY REPORT</span>
+            <span class="mock-live">LIVE</span>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-cell">
+              <div class="mock-cell-label">Spend today</div>
+              <div class="mock-cell-value">8,420<sup>KWD</sup></div>
+              <div class="mock-cell-trend">+12% WoW</div>
+            </div>
+            <div class="mock-cell">
+              <div class="mock-cell-label">ROAS</div>
+              <div class="mock-cell-value">6.8<sup>x</sup></div>
+              <div class="mock-cell-trend">+0.4 WoW</div>
+            </div>
+            <div class="mock-cell">
+              <div class="mock-cell-label">Revenue</div>
+              <div class="mock-cell-value">57,256<sup>KWD</sup></div>
+              <div class="mock-cell-trend">+18% WoW</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="calc" id="calc">
+  <div class="section-label reveal">Run the math</div>
+  <h2 class="section-heading reveal">What your ad spend should <em>actually</em> return.</h2>
+
+  <div class="calc-shell">
+    <div class="calc-controls reveal">
+      <div class="calc-row">
+        <div class="calc-label">
+          <span>Monthly ad spend</span>
+          <span class="calc-value" id="spendDisplay">2,000<span class="unit">KWD</span></span>
+        </div>
+        <input type="range" class="calc-slider" id="spendInput" min="300" max="20000" step="100" value="2000" data-cursor="grow">
+        <div class="calc-bounds"><span>300 KWD</span><span>20,000 KWD</span></div>
+      </div>
+
+      <div class="calc-row">
+        <div class="calc-label">
+          <span>Avg. order value</span>
+          <span class="calc-value" id="aovDisplay">35<span class="unit">KWD</span></span>
+        </div>
+        <input type="range" class="calc-slider" id="aovInput" min="5" max="500" step="5" value="35" data-cursor="grow">
+        <div class="calc-bounds"><span>5 KWD</span><span>500 KWD</span></div>
+      </div>
+
+      <div class="calc-row">
+        <div class="calc-label"><span>Your category</span></div>
+        <div class="calc-options" id="categoryOptions">
+          <button class="calc-option active" data-conv="0.025" data-cursor="grow">E-commerce</button>
+          <button class="calc-option" data-conv="0.04" data-cursor="grow">Services</button>
+          <button class="calc-option" data-conv="0.06" data-cursor="grow">Local F&amp;B</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-results reveal">
+      <div class="calc-result-row">
+        <div class="calc-result-label">Expected revenue with Bricks</div>
+        <div class="calc-result-value"><span id="brickRev">14,800</span> <span style="font-size:24px;color:var(--muted);">KWD</span></div>
+        <div class="calc-result-sub">based on 7.4× avg ROAS across active retainers</div>
+      </div>
+      <div class="calc-result-row">
+        <div class="calc-result-label">Industry baseline</div>
+        <div class="calc-result-value"><span id="baseRev">5,000</span> <span style="font-size:24px;color:var(--muted);">KWD</span></div>
+        <div class="calc-result-sub">2.5× ROAS — typical agency average for the region</div>
+      </div>
+      <div class="calc-result-row">
+        <div class="calc-result-label">Monthly upside</div>
+        <div class="calc-result-value"><span class="pos">+<span id="upliftRev">9,800</span></span> <span style="font-size:24px;color:var(--muted);">KWD</span></div>
+        <div class="calc-result-sub"><span id="upliftPct">196</span>% more revenue from the same media budget</div>
+      </div>
+      <p class="calc-disclaimer">Illustrative model based on portfolio averages. Actual results depend on offer, creative, and category benchmarks — request an audit for a real projection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label reveal">Engagement Tiers</div>
+  <h2 class="section-heading reveal">Pick where you are. Move up when the numbers say so.</h2>
+
+  <div class="pricing-grid">
+    <div class="price-card reveal" data-cursor="grow">
+      <div class="price-name">Starter</div>
+      <div class="price-target">Micro-businesses / testing</div>
+      <div class="price-amount">450</div>
+      <div class="price-currency">KWD / Month · 1 Platform</div>
+      <ul class="price-features">
+        <li class="price-feature">30 days of managed Meta or Google ads</li>
+        <li class="price-feature">Pixel + Conversion API setup</li>
+        <li class="price-feature">Weekly performance summary</li>
+        <li class="price-feature">2 creative concepts tested</li>
+        <li class="price-feature">Onboarding audit included</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27m%20interested%20in%20the%20Starter%20package" class="price-cta">WhatsApp to start →</a>
+    </div>
+
+    <div class="price-card featured reveal" data-cursor="grow">
+      <div class="price-tag">Most Popular</div>
+      <div class="price-name">Growth</div>
+      <div class="price-target">Established SMBs / scaling</div>
+      <div class="price-amount">950</div>
+      <div class="price-currency">KWD / Month · Multi-Platform</div>
+      <ul class="price-features">
+        <li class="price-feature">Meta + Google + 1 emerging channel</li>
+        <li class="price-feature">Full conversion tracking + GTM</li>
+        <li class="price-feature">Live dashboard, weekly reviews</li>
+        <li class="price-feature">3 creative angles tested monthly</li>
+        <li class="price-feature">Monthly strategy session</li>
+        <li class="price-feature">WhatsApp API setup included</li>
+      </ul>
+      <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27m%20interested%20in%20the%20Growth%20package" class="price-cta">WhatsApp to start →</a>
+    </div>
+
+    <div class="price-card reveal" data-cursor="grow">
+      <div class="price-name">Enterprise</div>
+      <div class="price-target">High-budget brands</div>
+      <div class="price-amount">12<sup style="font-size:26px;color:var(--accent);">%</sup></div>
+      <div class="price-currency">of Ad Spend · Omni-Channel</div>
+      <ul class="price-features">
+        <li class="price-feature">Full-channel media management</li>
+        <li class="price-feature">Dedicated strategist + buyer</li>
+        <li class="price-feature">Custom attribution modeling</li>
+        <li class="price-feature">Creative production included</li>
+        <li class="price-feature">Quarterly board-ready reporting</li>
+      </ul>
+      <a href="https://cal.com/bricks" class="price-cta">Book strategy call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="section-label reveal">Common Questions</div>
+    <h2 class="section-heading reveal">Asked before you ask.</h2>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>What's the minimum ad budget you'll work with?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">We recommend a minimum of 800 KWD/month in ad spend on Starter and 2,000 KWD/month on Growth — below that, Meta's algorithm doesn't get enough data to optimize and your money gets burned in the learning phase. We'll tell you honestly if your budget can't carry the channel.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>Do you lock me into a long contract?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">No. Retainers are month-to-month by default. We offer a 15–20% discount for 3 or 6-month commitments, but it's optional — we'd rather earn the renewal than chain you to it.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>Who actually runs the ads — you or a junior?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Every account has a named media buyer with the strategist on the kickoff and monthly reviews. We don't hide juniors behind senior names on the pitch. You meet the team that runs your account.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>Do you handle creative or do I need a separate team?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Both are options. We have an in-house creative team for shoots, edits, and statics. If you have your own producers, we'll brief and direct them. What we won't do is run ads with creative that we know won't perform.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>How fast until I see results?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Campaigns are live by day 14. Meaningful optimization data usually arrives by day 21–30. Anyone promising results in the first week is selling you a vanity dashboard.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <span>Can you fix what my last agency broke?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Yes — and that's our most common starting point. The first 7 days are usually unwinding bad pixel setups, duplicate audiences, and misattributed conversions. We send you a written audit before you commit to anything.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2 class="reveal">Send us your site.<br>We'll send back an <em>audit.</em></h2>
+  <div class="final-ctas reveal">
+    <a href="https://wa.me/96500000000?text=Hi%20Bricks%2C%20I%27d%20like%20a%20free%20audit%20of%20my%20site" class="cta-primary magnetic" data-cursor="grow">
+      <span>WhatsApp — Free 24h audit</span>
+      <span class="cta-arrow">→</span>
+    </a>
+    <a href="https://cal.com/bricks" class="cta-secondary magnetic" data-cursor="grow">
+      <span>Or book a call</span>
+      <span class="cta-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <img src="bricks-logo.png" alt="Bricks" class="footer-logo">
+    <div>Bricks Design Company L.L.C<br>Kuwait City, Kuwait</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Services</div>
+    <div class="footer-col-title-row"><a href="#services">Performance Ads</a></div>
+    <div class="footer-col-title-row"><a href="#services">Shopify Builds</a></div>
+    <div class="footer-col-title-row"><a href="#services">Digital Setup</a></div>
+    <div class="footer-col-title-row"><a href="#services">WhatsApp API</a></div>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <div class="footer-col-title-row"><a href="https://wa.me/96500000000">WhatsApp →</a></div>
+    <div class="footer-col-title-row"><a href="https://cal.com/bricks">Book a call →</a></div>
+    <div class="footer-col-title-row"><a href="mailto:hello@bricks.com.kw">hello@bricks.com.kw</a></div>
+    <div style="margin-top:20px;">© 2026 — All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFine = window.matchMedia('(pointer: fine)').matches;
+
+  // === CUSTOM CURSOR ===
+  if (isFine && !prefersReduce) {
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+
+    const loop = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+
+    document.querySelectorAll('[data-cursor="grow"], a, button, .magnetic').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('grow'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('grow'));
+    });
+
+    document.addEventListener('mouseleave', () => {
+      ring.classList.add('shrink'); dot.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+      ring.classList.remove('shrink'); dot.style.opacity = '1';
+    });
+  }
+
+  // === SCROLL PROGRESS + NAV SHRINK ===
+  const progress = document.querySelector('.scroll-progress');
+  const nav = document.querySelector('nav');
+  const sectionDots = document.querySelector('.section-dots');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = scrolled + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 60);
+    sectionDots.classList.toggle('visible', h.scrollTop > 400);
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // === SECTION INDICATOR ===
+  const sectionTargets = ['top', 'proof', 'services', 'process', 'onboard', 'calc', 'pricing', 'faq', 'contact']
+    .map(id => ({ id, el: document.getElementById(id) }))
+    .filter(s => s.el);
+  const dots = document.querySelectorAll('.section-dot');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        dots.forEach(d => d.classList.toggle('active', d.dataset.section === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  sectionTargets.forEach(s => sectionObserver.observe(s.el));
+
+  // === HERO WORD SPLIT ===
+  const splitTarget = document.querySelector('[data-split]');
+  if (splitTarget && !prefersReduce) {
+    const splitNodes = (node, delayRef) => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const text = child.textContent;
+          const frag = document.createDocumentFragment();
+          text.split(/(\s+)/).forEach(token => {
+            if (!token) return;
+            if (/^\s+$/.test(token)) {
+              frag.appendChild(document.createTextNode(token));
+            } else {
+              const word = document.createElement('span');
+              word.className = 'word';
+              const inner = document.createElement('span');
+              inner.textContent = token;
+              inner.style.animationDelay = (delayRef.value) + 's';
+              delayRef.value += 0.06;
+              word.appendChild(inner);
+              frag.appendChild(word);
+            }
+          });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          splitNodes(child, delayRef);
+        }
+      });
+    };
+    splitNodes(splitTarget, { value: 0.15 });
+  }
+
+  // === REVEAL ON SCROLL ===
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = [...entry.target.parentNode.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(entry.target);
+        const delay = Math.min(idx, 5) * 80;
+        setTimeout(() => entry.target.classList.add('in'), delay);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // === ANIMATED COUNTERS ===
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const v = target * easeOutCubic(t);
+        const val = decimals ? v.toFixed(decimals) : Math.floor(v).toLocaleString();
+        el.innerHTML = prefix + val + (suffix ? `<sup>${suffix}</sup>` : '');
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // === MAGNETIC BUTTONS ===
+  if (isFine && !prefersReduce) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      const strength = 0.25;
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * strength;
+        const y = (e.clientY - (r.top + r.height / 2)) * strength;
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // === ONBOARDING RAIL ===
+  const onboardRail = document.querySelector('.onboard-rail');
+  const onboardSteps = document.querySelectorAll('.onboard-step');
+  if (onboardRail) {
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
+    onboardSteps.forEach(s => stepObserver.observe(s));
+
+    const updateRail = () => {
+      const rect = onboardRail.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const center = vh * 0.5;
+      const total = rect.height;
+      let pct = 0;
+      if (rect.top < center && rect.bottom > center) {
+        pct = ((center - rect.top) / total) * 100;
+      } else if (rect.bottom <= center) {
+        pct = 100;
+      }
+      onboardRail.style.setProperty('--rail-progress', Math.max(0, Math.min(100, pct)) + '%');
+    };
+    document.addEventListener('scroll', updateRail, { passive: true });
+    updateRail();
+  }
+
+  // === SERVICE ROW EXPAND ===
+  document.querySelectorAll('.service-row').forEach(row => {
+    row.addEventListener('click', () => row.classList.toggle('open'));
+  });
+
+  // === FAQ TOGGLE ===
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // === ROI CALCULATOR ===
+  const spendInput = document.getElementById('spendInput');
+  const aovInput = document.getElementById('aovInput');
+  const spendDisplay = document.getElementById('spendDisplay');
+  const aovDisplay = document.getElementById('aovDisplay');
+  const brickRev = document.getElementById('brickRev');
+  const baseRev = document.getElementById('baseRev');
+  const upliftRev = document.getElementById('upliftRev');
+  const upliftPct = document.getElementById('upliftPct');
+  const categoryOptions = document.querySelectorAll('.calc-option');
+
+  const fmt = n => Math.round(n).toLocaleString();
+  let bricksRoas = 7.4;
+  const baseRoas = 2.5;
+
+  const recalc = () => {
+    const spend = parseFloat(spendInput.value);
+    const aov = parseFloat(aovInput.value);
+    spendDisplay.innerHTML = fmt(spend) + '<span class="unit">KWD</span>';
+    aovDisplay.innerHTML = fmt(aov) + '<span class="unit">KWD</span>';
+
+    const brick = spend * bricksRoas;
+    const base = spend * baseRoas;
+    const uplift = brick - base;
+    const upliftP = base > 0 ? Math.round((uplift / base) * 100) : 0;
+
+    brickRev.textContent = fmt(brick);
+    baseRev.textContent = fmt(base);
+    upliftRev.textContent = fmt(uplift);
+    upliftPct.textContent = upliftP;
+  };
+
+  spendInput.addEventListener('input', recalc);
+  aovInput.addEventListener('input', recalc);
+  categoryOptions.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryOptions.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Category nudges the assumed ROAS modestly (services convert higher value, F&B higher freq, etc.)
+      const conv = parseFloat(btn.dataset.conv);
+      bricksRoas = 6 + conv * 35;
+      recalc();
+    });
+  });
+  recalc();
+})();
+</script>
+
+</body>
+</html>
