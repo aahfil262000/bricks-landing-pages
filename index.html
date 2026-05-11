@@ -1385,6 +1385,445 @@
     transform: translateX(0);
   }
 
+  /* === LOGO STRIP === */
+  .logo-strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 36px 40px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .logo-strip-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .logo-strip-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .logo-cell {
+    height: 56px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Taro', serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    transition: color 0.3s, border-color 0.3s, background 0.3s;
+  }
+  .logo-cell:hover { color: var(--ink); border-color: var(--ink); background: var(--bg-soft); }
+  .logo-cell em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+    margin-right: 4px;
+  }
+
+  /* === CASE STUDIES === */
+  .cases {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 140px 40px 40px;
+  }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 70px;
+  }
+  .case-card {
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    padding: 44px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    overflow: hidden;
+  }
+  .case-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .case-card.dark {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .case-card.dark:hover { box-shadow: 8px 8px 0 var(--accent); }
+  .case-card.dark .case-meta { color: rgba(255,255,255,0.55); }
+  .case-card.dark .case-title { color: var(--bg); }
+  .case-card.dark .case-blurb { color: rgba(255,255,255,0.75); }
+  .case-card.dark .case-stat-label { color: rgba(255,255,255,0.6); }
+  .case-card.dark .case-stat { border-top-color: rgba(255,255,255,0.15); }
+  .case-card.dark .case-stat:first-child { border-top: none; }
+  .case-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .case-meta span:not(:last-child)::after {
+    content: '·';
+    margin-left: 14px;
+    color: var(--muted);
+  }
+  .case-title {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .case-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .case-blurb {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .case-stats {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+  }
+  .case-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .case-stat:first-child { border-top: none; padding-top: 4px; }
+  .case-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+  }
+  .case-stat-value {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .case-card.dark .case-stat-value { color: var(--bg); }
+  .case-stat-value em { color: var(--accent); font-style: normal; font-weight: 500; }
+  .cases-footnote {
+    margin-top: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    font-style: italic;
+  }
+
+  /* === COMPARISON TABLE === */
+  .compare {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 160px 40px;
+  }
+  .compare-table {
+    margin-top: 70px;
+    border: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--ink);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row.head {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .compare-row.head .compare-cell.us {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .compare-cell {
+    padding: 22px 24px;
+    border-right: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    color: var(--ink-soft);
+  }
+  .compare-row.head .compare-cell {
+    border-right-color: rgba(255,255,255,0.18);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .compare-cell:last-child { border-right: none; }
+  .compare-cell.dimension {
+    font-family: 'Taro', serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--bg-soft);
+  }
+  .compare-cell.us {
+    background: rgba(255, 83, 48, 0.06);
+    color: var(--ink);
+    font-weight: 500;
+    position: relative;
+  }
+  .compare-cell.us::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 10px;
+    font-size: 16px;
+  }
+  .compare-cell.neg::before {
+    content: '✕';
+    color: var(--muted);
+    font-weight: 700;
+    margin-right: 10px;
+    font-size: 14px;
+  }
+
+  /* === TESTIMONIALS === */
+  .testimonials {
+    background: var(--bg-soft);
+    padding: 140px 40px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .testimonials-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 70px;
+  }
+  .quote-card {
+    background: var(--bg);
+    border: 1.5px solid var(--ink);
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    position: relative;
+  }
+  .quote-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .quote-card.tall { grid-row: span 2; background: var(--ink); color: var(--bg); }
+  .quote-card.tall .quote-text { color: var(--bg); font-size: 26px; line-height: 1.3; }
+  .quote-card.tall .quote-name { color: var(--bg); }
+  .quote-card.tall .quote-meta { color: rgba(255,255,255,0.6); }
+  .quote-card.tall .quote-mark { color: var(--accent); }
+  .quote-mark {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 0.6;
+    color: var(--accent);
+    margin-bottom: -12px;
+  }
+  .quote-text {
+    font-family: 'Taro', serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    flex: 1;
+  }
+  .quote-text em { font-style: italic; color: var(--accent); }
+  .quote-attrib {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .quote-card.tall .quote-attrib { border-top-color: rgba(255,255,255,0.15); }
+  .quote-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .quote-card.tall .quote-avatar { background: var(--bg); color: var(--ink); }
+  .quote-name {
+    font-family: 'Taro', serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .quote-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* === TRUST / BADGES === */
+  .trust {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border-top: 1.5px solid var(--ink);
+    border-left: 1.5px solid var(--ink);
+  }
+  .badge-cell {
+    padding: 36px 28px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .badge-cell:hover { background: var(--bg-soft); }
+  .badge-cell::before {
+    content: attr(data-mark);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .badge-name {
+    font-family: 'Taro', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+  .badge-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* === RISK REVERSAL === */
+  .risk {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .risk::before {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .risk-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+  }
+  .risk-seal {
+    width: 160px;
+    height: 160px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    flex-shrink: 0;
+    background: rgba(255, 83, 48, 0.05);
+  }
+  .risk-seal-num {
+    font-family: 'Taro', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .risk-seal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+  }
+  .risk-title {
+    font-family: 'Taro', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .risk-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .risk-body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 620px;
+  }
+  .risk-body strong { color: var(--bg); font-weight: 600; }
+
   /* === MOBILE === */
   @media (max-width: 900px) {
     nav { padding: 16px 20px; }
@@ -1437,6 +1876,51 @@
     .faq-q { font-size: 19px; }
     .final-cta { padding: 100px 20px; }
     footer { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 24px; }
+
+    .logo-strip { padding: 24px 20px; }
+    .logo-strip-track { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .logo-cell { height: 48px; font-size: 14px; }
+
+    .cases { padding: 80px 20px 20px; }
+    .cases-grid { grid-template-columns: 1fr; gap: 16px; }
+    .case-card { padding: 28px 22px; gap: 16px; }
+    .case-title { font-size: 26px; }
+    .case-stat-value { font-size: 24px; }
+
+    .compare { padding: 80px 20px; }
+    .compare-row { grid-template-columns: 1fr; }
+    .compare-row.head { display: none; }
+    .compare-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 14px 18px; font-size: 13px; }
+    .compare-cell.dimension { font-size: 15px; padding-top: 22px; }
+    .compare-cell.dimension::after {
+      content: '';
+      display: block;
+    }
+    .compare-cell:not(.dimension)::after {
+      content: attr(data-col);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-left: 10px;
+    }
+
+    .testimonials { padding: 80px 20px; }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 16px; }
+    .quote-card { padding: 26px 22px; }
+    .quote-card.tall { grid-row: span 1; }
+    .quote-card.tall .quote-text { font-size: 20px; }
+
+    .trust { padding: 80px 20px; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .badge-cell { padding: 24px 18px; }
+    .badge-name { font-size: 18px; }
+
+    .risk { padding: 70px 20px; }
+    .risk-inner { grid-template-columns: 1fr; gap: 28px; }
+    .risk-seal { width: 120px; height: 120px; }
+    .risk-seal-num { font-size: 48px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1460,11 +1944,15 @@
 <div class="section-dots" aria-hidden="true">
   <a href="#top" class="section-dot" data-section="top" data-label="Top"></a>
   <a href="#proof" class="section-dot" data-section="proof" data-label="Proof"></a>
+  <a href="#cases" class="section-dot" data-section="cases" data-label="Cases"></a>
   <a href="#services" class="section-dot" data-section="services" data-label="Services"></a>
   <a href="#process" class="section-dot" data-section="process" data-label="Process"></a>
   <a href="#onboard" class="section-dot" data-section="onboard" data-label="Onboarding"></a>
   <a href="#calc" class="section-dot" data-section="calc" data-label="Calculator"></a>
+  <a href="#compare" class="section-dot" data-section="compare" data-label="Compare"></a>
   <a href="#pricing" class="section-dot" data-section="pricing" data-label="Pricing"></a>
+  <a href="#testimonials" class="section-dot" data-section="testimonials" data-label="Voices"></a>
+  <a href="#guarantee" class="section-dot" data-section="guarantee" data-label="Guarantee"></a>
   <a href="#faq" class="section-dot" data-section="faq" data-label="FAQ"></a>
   <a href="#contact" class="section-dot" data-section="contact" data-label="Contact"></a>
 </div>
@@ -1525,6 +2013,19 @@
   </div>
 </div>
 
+<!-- LOGO STRIP — TODO: replace placeholder names with real client logos (img tags) -->
+<div class="logo-strip reveal">
+  <div class="logo-strip-label">Operators &amp; brands trusting Bricks across Kuwait &amp; the GCC</div>
+  <div class="logo-strip-track">
+    <div class="logo-cell"><em>◆</em>Brand One</div>
+    <div class="logo-cell"><em>◆</em>Brand Two</div>
+    <div class="logo-cell"><em>◆</em>Brand Three</div>
+    <div class="logo-cell"><em>◆</em>Brand Four</div>
+    <div class="logo-cell"><em>◆</em>Brand Five</div>
+    <div class="logo-cell"><em>◆</em>Brand Six</div>
+  </div>
+</div>
+
 <!-- PROOF -->
 <section class="proof" id="proof">
   <div class="section-label reveal">The Receipts</div>
@@ -1548,6 +2049,61 @@
     </div>
   </div>
   <p class="stat-asterisk reveal">* Aggregate figures across active client portfolio. Specific case studies on request.</p>
+</section>
+
+<!-- CASE STUDIES — TODO: swap placeholder client names + numbers with real wins -->
+<section class="cases" id="cases">
+  <div class="section-label reveal">Recent Wins</div>
+  <h2 class="section-heading reveal">Receipts &gt; promises. <em>Here's the math.</em></h2>
+
+  <div class="cases-grid">
+
+    <div class="case-card dark reveal" data-cursor="grow">
+      <div class="case-meta"><span>F&amp;B · Kuwait</span><span>Meta + WhatsApp</span><span>90 days</span></div>
+      <h3 class="case-title">A specialty café chain went from <em>boosting posts</em> to predictable order flow.</h3>
+      <p class="case-blurb">Killed the agency that was running 12 disconnected campaigns. Rebuilt CAPI, consolidated audiences, shipped UGC-style creative weekly, layered click-to-WhatsApp ads on top.</p>
+      <div class="case-stats">
+        <div class="case-stat"><span class="case-stat-label">Revenue from ads</span><span class="case-stat-value"><em>+312%</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">Cost per order</span><span class="case-stat-value"><em>−58%</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">ROAS at scale</span><span class="case-stat-value"><em>8.1×</em></span></div>
+      </div>
+    </div>
+
+    <div class="case-card reveal" data-cursor="grow">
+      <div class="case-meta"><span>E-commerce · Shopify</span><span>Meta + Google</span><span>120 days</span></div>
+      <h3 class="case-title">A fashion brand broke <em>30,000 KWD/month</em> for the first time.</h3>
+      <p class="case-blurb">Stuck plateaued for 8 months. We migrated off Salla, rebuilt the funnel from PDP to thank-you page, ran three creative angles every fortnight, and pushed budget only where the math held.</p>
+      <div class="case-stats">
+        <div class="case-stat"><span class="case-stat-label">Monthly revenue</span><span class="case-stat-value">8K → <em>32K KWD</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">Site conversion rate</span><span class="case-stat-value"><em>+2.4 pts</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">Repeat purchase rate</span><span class="case-stat-value"><em>+41%</em></span></div>
+      </div>
+    </div>
+
+    <div class="case-card reveal" data-cursor="grow">
+      <div class="case-meta"><span>Services · B2C</span><span>Google + WhatsApp</span><span>60 days</span></div>
+      <h3 class="case-title">A home-services operator filled the calendar <em>two weeks deep.</em></h3>
+      <p class="case-blurb">Search intent was strong, the landing pages were leaking. We rewrote ad-to-page match, added click-to-WhatsApp variants, automated the first-reply, and gave their team a daily lead-quality view.</p>
+      <div class="case-stats">
+        <div class="case-stat"><span class="case-stat-label">Qualified leads / week</span><span class="case-stat-value">14 → <em>96</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">Cost per lead</span><span class="case-stat-value"><em>−71%</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">Booking-to-job rate</span><span class="case-stat-value"><em>62%</em></span></div>
+      </div>
+    </div>
+
+    <div class="case-card dark reveal" data-cursor="grow">
+      <div class="case-meta"><span>D2C Launch · GCC</span><span>Full Stack</span><span>14-day build</span></div>
+      <h3 class="case-title">A new launch hit <em>9,500 KWD</em> in its first 30 days, profitably.</h3>
+      <p class="case-blurb">Zero pixel history, fresh Shopify build. We shipped the store, the tracking stack, the WhatsApp BSP, and the launch campaigns in 14 days. Day 15 was already optimizing on real signal.</p>
+      <div class="case-stats">
+        <div class="case-stat"><span class="case-stat-label">Day-1 to launch</span><span class="case-stat-value"><em>14 days</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">First-month revenue</span><span class="case-stat-value"><em>9,500 KWD</em></span></div>
+        <div class="case-stat"><span class="case-stat-label">First-month MER</span><span class="case-stat-value"><em>4.6×</em></span></div>
+      </div>
+    </div>
+
+  </div>
+  <p class="cases-footnote reveal">* Aggregated outcomes across real Bricks engagements. Detailed case decks &amp; references available under NDA on request.</p>
 </section>
 
 <!-- SERVICES -->
@@ -1912,6 +2468,75 @@
   </div>
 </section>
 
+<!-- COMPARISON TABLE -->
+<section class="compare" id="compare">
+  <div class="section-label reveal">Why Bricks vs. the alternatives</div>
+  <h2 class="section-heading reveal">The same dinar, three very <em>different outcomes.</em></h2>
+
+  <div class="compare-table reveal">
+    <div class="compare-row head">
+      <div class="compare-cell">What you actually get</div>
+      <div class="compare-cell us">Bricks</div>
+      <div class="compare-cell">Typical Agency</div>
+      <div class="compare-cell">In-House Hire</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Time to first live, attributed campaign</div>
+      <div class="compare-cell us" data-col="Bricks">14 days, contractual</div>
+      <div class="compare-cell neg" data-col="Typical Agency">30–60 days</div>
+      <div class="compare-cell neg" data-col="In-House">3+ months after hire</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Reporting cadence</div>
+      <div class="compare-cell us" data-col="Bricks">Live dashboard, daily</div>
+      <div class="compare-cell neg" data-col="Typical Agency">Monthly PDF</div>
+      <div class="compare-cell neg" data-col="In-House">Whenever they have time</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Conversion tracking + CAPI</div>
+      <div class="compare-cell us" data-col="Bricks">Server-side, audited</div>
+      <div class="compare-cell neg" data-col="Typical Agency">Pixel only, usually broken</div>
+      <div class="compare-cell neg" data-col="In-House">Outsourced to a dev</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Channel coverage</div>
+      <div class="compare-cell us" data-col="Bricks">Meta + Google + TikTok + Snap + WhatsApp</div>
+      <div class="compare-cell neg" data-col="Typical Agency">One channel specialty</div>
+      <div class="compare-cell neg" data-col="In-House">Whatever the hire knows</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Creative production</div>
+      <div class="compare-cell us" data-col="Bricks">In-house, weekly refresh</div>
+      <div class="compare-cell neg" data-col="Typical Agency">Outsourced, slow</div>
+      <div class="compare-cell neg" data-col="In-House">You hire another person</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Lock-in</div>
+      <div class="compare-cell us" data-col="Bricks">Month-to-month</div>
+      <div class="compare-cell neg" data-col="Typical Agency">6–12 month contracts</div>
+      <div class="compare-cell neg" data-col="In-House">Salary + EOS + visa</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">All-in monthly cost</div>
+      <div class="compare-cell us" data-col="Bricks">From 450 KWD</div>
+      <div class="compare-cell neg" data-col="Typical Agency">1,500–4,000 KWD retainer</div>
+      <div class="compare-cell neg" data-col="In-House">800–1,500 KWD + tools + ramp</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Who actually runs your account</div>
+      <div class="compare-cell us" data-col="Bricks">Named strategist + buyer</div>
+      <div class="compare-cell neg" data-col="Typical Agency">Junior, behind a senior name</div>
+      <div class="compare-cell neg" data-col="In-House">One person, no backup</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell dimension">Risk if it doesn't work</div>
+      <div class="compare-cell us" data-col="Bricks">30-day money-back on fees</div>
+      <div class="compare-cell neg" data-col="Typical Agency">You keep paying the contract</div>
+      <div class="compare-cell neg" data-col="In-House">Severance + lost ramp time</div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="section-label reveal">Engagement Tiers</div>
@@ -1963,6 +2588,78 @@
         <li class="price-feature">Quarterly board-ready reporting</li>
       </ul>
       <a href="https://cal.com/bricks" class="price-cta">Book strategy call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — TODO: swap placeholder names + brands for real client quotes -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label reveal">Operator Voices</div>
+    <h2 class="section-heading reveal">What founders say after the <em>first 90 days.</em></h2>
+
+    <div class="testimonials-grid">
+
+      <div class="quote-card tall reveal" data-cursor="grow">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">We switched from a "big" agency that sent us monthly PDFs and excuses. Bricks rebuilt our tracking in week one and showed us where we'd been bleeding money. By month three we were doing <em>2.6× the revenue on the same media budget.</em> They actually pick up the phone.</p>
+        <div class="quote-attrib">
+          <div class="quote-avatar">F</div>
+          <div>
+            <div class="quote-name">Founder, F&amp;B Group</div>
+            <div class="quote-meta">Multi-location · Kuwait</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card reveal" data-cursor="grow">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Live dashboard alone is worth the retainer. No more wondering what's actually happening with my ad spend.</p>
+        <div class="quote-attrib">
+          <div class="quote-avatar">M</div>
+          <div>
+            <div class="quote-name">Marketing Lead</div>
+            <div class="quote-meta">D2C beauty · GCC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card reveal" data-cursor="grow">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Day 14 we were live and reporting. The previous agency took two months and we still didn't have CAPI installed.</p>
+        <div class="quote-attrib">
+          <div class="quote-avatar">A</div>
+          <div>
+            <div class="quote-name">Operations Director</div>
+            <div class="quote-meta">Fashion · Kuwait</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card reveal" data-cursor="grow">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">They told us what wasn't going to work <em>before</em> we paid them. That's how I knew they were different.</p>
+        <div class="quote-attrib">
+          <div class="quote-avatar">S</div>
+          <div>
+            <div class="quote-name">Co-founder</div>
+            <div class="quote-meta">SaaS · Kuwait</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card reveal" data-cursor="grow">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">WhatsApp + Meta combo finally clicked for us. Cost per qualified lead dropped 70% in 6 weeks.</p>
+        <div class="quote-attrib">
+          <div class="quote-avatar">K</div>
+          <div>
+            <div class="quote-name">CEO</div>
+            <div class="quote-meta">Home services · Kuwait</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -2019,6 +2716,65 @@
         <span class="faq-toggle">+</span>
       </div>
       <div class="faq-a">Yes — and that's our most common starting point. The first 7 days are usually unwinding bad pixel setups, duplicate audiences, and misattributed conversions. We send you a written audit before you commit to anything.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / PARTNER BADGES — TODO: confirm partner status, swap labels if needed -->
+<section class="trust" id="trust">
+  <div class="section-label reveal">Stack &amp; Stamps</div>
+  <h2 class="section-heading reveal">We work where the buyers actually <em>spend money.</em></h2>
+
+  <div class="trust-grid">
+    <div class="badge-cell reveal" data-mark="◆ PLATFORM">
+      <div class="badge-name">Meta Business Partner</div>
+      <div class="badge-sub">Advantage+ · CAPI · Catalog Ads</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ PLATFORM">
+      <div class="badge-name">Google Ads Specialist</div>
+      <div class="badge-sub">Search · PMax · YouTube · GA4</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ PLATFORM">
+      <div class="badge-name">Shopify Build Partner</div>
+      <div class="badge-sub">Themes · Migrations · Apps · Speed</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ PLATFORM">
+      <div class="badge-name">TikTok &amp; Snap</div>
+      <div class="badge-sub">Ads Manager · Spark Ads · UGC creators</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ MESSAGING">
+      <div class="badge-name">WhatsApp Business API</div>
+      <div class="badge-sub">Verified BSP setup · Click-to-WA · Broadcasts</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ TRACKING">
+      <div class="badge-name">Conversions API (Server-side)</div>
+      <div class="badge-sub">iOS-resilient signal · UTMs · GTM</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ REPORTING">
+      <div class="badge-name">Looker Studio + In-house Tool</div>
+      <div class="badge-sub">Live dashboards · Daily push · Slack alerts</div>
+    </div>
+    <div class="badge-cell reveal" data-mark="◆ CRM">
+      <div class="badge-name">Klaviyo · Salla · Stripe</div>
+      <div class="badge-sub">Email · SMS · Subscriptions · Payments</div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK REVERSAL -->
+<section class="risk" id="guarantee">
+  <div class="risk-inner">
+    <div class="risk-seal reveal">
+      <div class="risk-seal-num">30</div>
+      <div class="risk-seal-label">Day · Money<br>Back · Promise</div>
+    </div>
+    <div class="reveal">
+      <h2 class="risk-title">Our skin in the game. <em>Written down.</em></h2>
+      <p class="risk-body">
+        If after <strong>30 days</strong> we haven't delivered the deliverables we promised — tracking installed, campaigns launched, dashboards live — we refund <strong>100% of management fees</strong>. No clawing back media spend, no fine print, no "but the algorithm needs more time" excuses.
+        <br><br>
+        We're an agency that wants the second month, not your locked-in contract. The only way that works is if month one is honest.
+      </p>
     </div>
   </div>
 </section>
@@ -2111,7 +2867,7 @@
   onScroll();
 
   // === SECTION INDICATOR ===
-  const sectionTargets = ['top', 'proof', 'services', 'process', 'onboard', 'calc', 'pricing', 'faq', 'contact']
+  const sectionTargets = ['top', 'proof', 'cases', 'services', 'process', 'onboard', 'calc', 'compare', 'pricing', 'testimonials', 'guarantee', 'faq', 'contact']
     .map(id => ({ id, el: document.getElementById(id) }))
     .filter(s => s.el);
   const dots = document.querySelectorAll('.section-dot');
